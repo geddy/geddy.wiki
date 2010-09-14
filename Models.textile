@@ -46,10 +46,10 @@ h3. Properties
 You can add properties with the 'property' method.
 
 bc. var SnowDog = function () {
-  this.property('tobesOfHades', 'string' {required: true});
-  this.property('soundTheKnell', 'string' {length: {min: 3}});
-  this.property('flickeringTorchlight', 'number');
-  this.property('signOfEth', 'boolean');
+  this.property('foo', 'string' {required: true});
+  this.property('bar', 'string' {length: {min: 3}});
+  this.property('baz', 'number');
+  this.property('qux', 'boolean');
 };
 exports.SnowDog = SnowDog
 
@@ -65,7 +65,7 @@ Datatypes supported include:
 * date
 * time
 
-There are a few triggers you can pass as options to your 'property' calls that will add validations:
+There are currently two triggers you can pass as options to your 'property' calls that will add validations:
 
 * required -- Set to true, will create a validatesPresent validation.
 * length -- Can be passed an exact number or a key/value object with 'min' and 'max' properties. This will create a validatesLength validation.
@@ -75,12 +75,12 @@ h3. Validations
 You can create validations for different properties:
 
 bc. var SnowDog = function () {
-  this.property('tobesOfHades', 'string');
-  this.property('soundTheKnell', 'string');
-  this.property('flickeringTorchlight', 'number');
-  this.property('signOfEth', 'boolean');
-  this.validatesPresent('tobesOfHades');
-  this.validatesLength('soundTheKnell', {min: 3});
+  this.property('foo', 'string');
+  this.property('bar', 'string');
+  this.property('baz', 'number');
+  this.property('qux', 'boolean');
+  this.validatesPresent('foo');
+  this.validatesLength('bar', {min: 3});
 };
 exports.SnowDog = SnowDog
 
@@ -97,8 +97,12 @@ h3. Methods
 You can define methods either directly in the constructor function for your model, or hang them on the prototype:
 
 bc. var SnowDog = function () {
-  this.property('tobesOfHades', 'string');
-  this.property('soundTheKnell', 'string');
+  this.property('foo', 'string');
+  this.property('bar', 'string');
+  this.property('baz', 'number');
+  this.property('qux', 'boolean');
+  this.validatesPresent('foo');
+  this.validatesLength('bar', {min: 3});
   // Instances will get this method
   this.someMethod = function () {
   };
@@ -107,3 +111,20 @@ bc. var SnowDog = function () {
 SnowDog.prototype.someOtherMethod = function () {
 };
 exports.SnowDog = SnowDog
+
+h2. Creating model-item instances
+
+Use the static 'create' method on your model:
+
+bc. var params = {foo: 'asdf', bar: 'qwer'};
+var dog = SnowDog.create(params);
+
+If all your datatypes are sane, and all validations pass, you have a shiny new instance of SnowDog you can save. If something isn't right with the params you pass, you'll find an 'errors' property on your model-item instance.
+
+The 'errors' object is a key/value object with a key for each field name that didn't validate, with a value of the error message for the problem.
+
+Trying to create a SnowDog with a 'baz' property that's not a number will give you:
+
+bc. var params = {foo: 'asdf', bar: 'qwer', baz: 'howdy'};
+var dog = SnowDog.create(params);
+dog.errors.baz // => Field "baz" must be a number
