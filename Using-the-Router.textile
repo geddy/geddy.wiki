@@ -74,7 +74,8 @@ bc. r.first('/snow_dogs/5', 'GET' );
 
 QS params are to be passed in with the path:
 
-bc. r.first('/snow_dogs/5?danke=schoen&high=5', 'GET' );  // => { controller:'SnowDogs', action: 'show', id: 5, danke: 'schoen', high: 5 }
+bc. r.first('/snow_dogs/5?danke=schoen&high=5', 'GET' );
+// => { controller:'SnowDogs', action: 'show', id: 5, danke: 'schoen', high: 5 }
 
 h2. Caveats
 
