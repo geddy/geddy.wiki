@@ -16,7 +16,7 @@ Here's a very simple controller as an example:
 <code>var MovingPictures = function () {
   this.respondsWith = ['html', 'json', 'js', 'text'];
 
-  this.index = function (params) {
+  this.foo = function (params) {
     this.respond({params: params});
   }; 
 
