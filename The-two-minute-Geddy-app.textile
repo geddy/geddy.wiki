@@ -9,7 +9,7 @@ Things you'll need (no, these are not included in the two minutes):
 
 NOTE: Your database user must have the ability to create databases and tables.
 
-h3. Creating the app
+h3. Create the app
 
 Create your Geddy app:
 
@@ -29,9 +29,9 @@ Go to http://localhost:4000/ -- you should see the following:
 
 "Attention all planets of the Solar Federation"
 
-h3. Set up the DB config
+h3. DB config
 
-Turn on database support. Edit your development config file:
+Turn on database support -- only Postgres is currently supported. Edit your development config file:
 
 <pre>
 <code>mde@localhost:~/work/bytor$ vi config/environments/development.js</code>
