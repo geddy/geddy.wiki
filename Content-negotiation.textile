@@ -27,15 +27,15 @@ exports.MovingPictures = MovingPictures;</code>
 
 h3. Default formats
 
-The formatting code for Geddy is pretty simple. There are some formats available by default. Note that the format-keys are not the same as the file extensions for those formats.
+The formatting code for Geddy is pretty simple. There are some formats available by default. Formats are the same as the file extension.
 
-*1. Text ('text') (.txt extension)*
+*1. Text ('txt')*
 
 Geddy will look for a toString method on the data object. If there is one, Geddy will return the result of that function call.
 
 If there is no toString method defined, Geddy will return the results of JSON.stringify called on the object.
 
-*2. JSON ('json') (.json extension)*
+*2. JSON ('json')*
 
 Geddy will return the result of JSON.stringify called on the object.
 
