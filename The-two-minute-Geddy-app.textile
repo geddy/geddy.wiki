@@ -1,3 +1,5 @@
+h3. Prereqs
+
 Things you'll need (no, these are not included in the two minutes):
 
 * Geddy (Git HEAD)
@@ -6,6 +8,8 @@ Things you'll need (no, these are not included in the two minutes):
 * node_postgres module ("http://github.com/ry/node_postgres":http://github.com/ry/node_postgres -- install into ~/.node_libraries)
 
 NOTE: Your database user must have the ability to create databases and tables.
+
+h3. Creating the app
 
 Create your Geddy app:
 
@@ -25,7 +29,9 @@ Go to http://localhost:4000/ -- you should see the following:
 
 "Attention all planets of the Solar Federation"
 
-Turn on Postgres support. Edit your development config file:
+h3. Set up the DB config
+
+Turn on database support. Edit your development config file:
 
 <pre>
 <code>mde@localhost:~/work/bytor$ vi config/environments/development.js</code>
@@ -55,6 +61,8 @@ Create the database. Remember, your database user has to have enough privileges 
 Creating DB for development.js...</code>
 </pre>
 
+h3. Model stub
+
 Create your model stub:
 
 <pre>
@@ -81,6 +89,8 @@ Go to http://localhost:4000/snow_dogs.html. You should see the following:
         * controller: SnowDogs
         * action: index
         * method: GET
+
+h3. Model properties, etc.
 
 Kill the server (Ctrl+c), and set up your model as desired.
 
@@ -117,6 +127,8 @@ Add some properties:
 
 exports.SnowDog = SnowDog;</code>
 </pre>
+
+h3. Scaffold
 
 Generate your scaffold from the model file you just edited:
 
