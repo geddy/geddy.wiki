@@ -49,7 +49,8 @@ bc. r.url( { controller:'SnowDogs', action: 'show', id: 5 } );  // =>  '/snow_do
 
 optional segments are included only if all the inside params are accounted for
 
-bc. r.url( { controller:'SnowDogs', action: 'show', id: 5, format: 'json' } );  // =>  '/snow_dogs/5.json'
+bc. r.url( { controller:'SnowDogs', action: 'show', id: 5, format: 'json' } ); 
+// =>  '/snow_dogs/5.json'
 
 _if you fail to specify a controller or action, the defaults "Application" and "index" will be used, respectively._
 
@@ -57,7 +58,8 @@ h2. Extra Params
 
 extra params that aren't folded into the route will be appended to the query string
 
-bc. r.url( { controller:'SnowDogs', action: 'show', id: 5, geddy: 'awesome' } );  // =>  '/snow_dogs/5?geddy=awesome'
+bc. r.url( { controller:'SnowDogs', action: 'show', id: 5, geddy: 'awesome' } );
+// =>  '/snow_dogs/5?geddy=awesome'
 
 _similarly, any QS params that are parsed with a request will simply be added to the params hash_
 
