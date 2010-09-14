@@ -4,8 +4,8 @@ Things you'll need (no, these are not included in the two minutes):
 
 * Geddy (Git HEAD)
 * Node.js (version 0.1.94 "http://nodejs.org/dist/node-v0.1.94.tar.gz":http://nodejs.org/dist/node-v0.1.94.tar.gz)
-* SQLite or PostgreSQL (other non-relational stores to come)
-* Database bindings for Node (see docs for setting up "SQLite":http://wiki.github.com/mde/geddy/install-sqlite-and-node-sqlite or "Postgres":http://wiki.github.com/mde/geddy/install-postgresql-and-node_postgres)
+* SQLite, PostgreSQL, CouchDB
+* Database bindings for Node (see docs for setting up "SQLite":http://wiki.github.com/mde/geddy/install-sqlite-and-node-sqlite or "Postgres":http://wiki.github.com/mde/geddy/install-postgresql-and-node_postgres) CouchDB does not require database bindings.
 
 NOTE: For Postgres, your database user *must* have the ability to create databases and tables.
 
@@ -70,9 +70,26 @@ Postgres:
 module.exports = config;</code>
 </pre>
 
+CouchDB:
+
+<pre>
+<code>var config = new function () {
+  this.detailedErrors = true;
+  this.database = {
+    adapter: 'couchdb'
+    , hostname: 'localhost'
+    , dbName: 'geddy_db'
+    , port: 5984
+  };
+
+}();
+
+module.exports = config;</code>
+</pre>
+
 Create the database.
 
-Remember, with Postgres, your database user has to have enough privileges to create a database.
+(Remember, with Postgres, your database user has to have enough privileges to create a database.)
 
 <pre>
 <code>mde@localhost:~/work/bytor$ geddy-gen db:create
