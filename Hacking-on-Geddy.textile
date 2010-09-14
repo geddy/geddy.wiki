@@ -8,7 +8,11 @@ You need an app to run Geddy inside, so next use the geddy-gen utilty to create 
 
 <pre>
 <code>mde@localhost:~/work$ geddy-gen app bytor
-Created app bytor.</code>
+Created app bytor.
+mde@localhost:~/work/bytor$ geddy-gen resource snow_dogs
+[ADDED] ./app/controllers/snow_dogs.js
+resources snow_dogs route added to ./config/router.js
+Created view templates.</code>
 </pre>
 
 When you're developing on Geddy, you'll probably blow this app away and re-create it from time to time.
