@@ -25,17 +25,17 @@ Here's a very simple controller as an example:
 exports.MovingPictures = MovingPictures;</code>
 </pre>
 
-h3. Default formats
+h3. Built-in formats
 
 The formatting code for Geddy is pretty simple. There are some formats available by default. Formats are the same as the file extension.
 
-*1. Text ('txt')*
+*1. Text ('txt')  (.txt extension)*
 
 Geddy will look for a toString method on the data object. If there is one, Geddy will return the result of that function call.
 
 If there is no toString method defined, Geddy will return the results of JSON.stringify called on the object.
 
-*2. JSON ('json')*
+*2. JSON ('json')  (.json extension)*
 
 Geddy will return the result of JSON.stringify called on the object.
 
@@ -46,6 +46,8 @@ Geddy will return the result of JSON.stringify called on the object, wrapped in 
 *3. HTML ('html') (.html extension)*
 
 Geddy will try to render a template, looking in app/views/[controller_name] (in this case, "moving_pictures") for a template with the name of the action being called. Geddy will pass the data object to the template to use as its render-context (i.e., properties on the object become local variables in the template).
+
+h3. Default format
 
 If the client includes no extension for the request-path, Geddy will try to use the first available format that the client's Accepts will allow.
 
