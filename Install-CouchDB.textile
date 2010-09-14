@@ -1,0 +1,11 @@
+h3. Install Postgres
+
+On Ubuntu/Debian Linux:
+
+bc. $ sudo apt-get install couchdb
+
+On OS X:
+
+One-click installer: http://janl.github.com/couchdbx/
+
+Note: There is no driver needed for CouchDB -- Geddy talks to Couch over HTTP, using Node's built-in HTTP client.
