@@ -31,13 +31,12 @@ bc. r.resource('SnowDogs');
 is equivalent to the following:
 
 bc. r.match('/snow_dogs(.:format)','GET').to({controller: 'SnowDogs', action: 'index'});
- r.match('/snow_dogs/add(.:format)','GET').to({controller: 'SnowDogs', action: 'add'});
- r.match('/snow_dogs/:id(.:format)','GET').to({controller: 'SnowDogs', action: 'show'});
- r.match('/snow_dogs/:id/edit(.:format)','GET').to({controller: 'SnowDogs', action: 'edit'});
- r.match('/snow_dogs(.:format)','POST').to({controller: 'SnowDogs', action: 'create'});
- r.match('/snow_dogs/:id(.:format)','PUT').to({controller: 'SnowDogs', action: 'update'});
- r.match('/snow_dogs/:id(.:format)','DELETE').to({controller: 'SnowDogs', action: 'remove'});
-
+r.match('/snow_dogs/add(.:format)','GET').to({controller: 'SnowDogs', action: 'add'});
+r.match('/snow_dogs/:id(.:format)','GET').to({controller: 'SnowDogs', action: 'show'});
+r.match('/snow_dogs/:id/edit(.:format)','GET').to({controller: 'SnowDogs', action: 'edit'});
+r.match('/snow_dogs(.:format)','POST').to({controller: 'SnowDogs', action: 'create'});
+r.match('/snow_dogs/:id(.:format)','PUT').to({controller: 'SnowDogs', action: 'update'});
+r.match('/snow_dogs/:id(.:format)','DELETE').to({controller: 'SnowDogs', action: 'remove'});
 
 h2. Generating URLs
 
