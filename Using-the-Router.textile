@@ -1,7 +1,6 @@
-
 h2. Generating Routes
 
-bq. r = new Router;
+bq. r = new Router();
 
 a very simple route:
 
