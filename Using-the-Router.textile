@@ -79,7 +79,7 @@ bc. r.first('/snow_dogs/5?danke=schoen&high=5', 'GET');
 
 h2. Caveats
 
-optional groups CAN NOT currently be nested - this will likely freak it right out
+optional groups CANNOT currently be nested - this will likely freak it right out
 
 by default, all keys in a route are subjected to the regex match /[\w\-]+/ EXCEPT controller & action, which have the limitation that they may not begin with a numeric digit: /[a-zA-Z\-\_][\w\-]+/
 
