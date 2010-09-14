@@ -21,7 +21,7 @@ When you're developing on Geddy, you'll probably blow this app away and re-creat
 Lastly, in the new app directory, you can start up Geddy with a command similar to what's in the <code>geddy</code> utility for starting the server. You'll use the NODE_PATH environment variable to tell node to use the Geddy code in the current directory, instead of the default location of ~/.node_libraries:
 
 <pre>
-<code>mde@localhost:~/work/bytor$export NODE_PATH=../; node ~/work/geddy/runserv.js `pwd`</code>
+<code>mde@localhost:~/work/bytor$ export NODE_PATH=../; node ~/work/geddy/runserv.js `pwd`</code>
 </pre>
 
 This is a pretty hacky way to do it, but it will get you up and running so you can hack on Geddy, and see the changes without having to do the build/install dance every time.
