@@ -1,0 +1,36 @@
+h3. Overview
+
+Geddy models work similarly to the model component in ORMs like DataMapper, ActiveRecord, SQLAlchemy, or Django's models.
+
+With Geddy models, the models are defined in the model files, not in a database schema.
+
+h3. Getting started
+
+For getting set up with a development environment, see "The two-minute Geddy app.":http://wiki.github.com/mde/geddy/the-two-minute-geddy-app
+
+h3. Creating resources
+
+In the root of your app directory, use 'geddy-gen resource' and the name of your resource, in singular form, in 'snake case' -- i.e., lowercase with underscores:
+
+bc. $ geddy-gen resource snow_dog
+[ADDED] ./app/models/snow_dog.js
+[ADDED] ./app/controllers/snow_dogs.js
+resources snow_dogs route added to ./config/router.js
+Updated inflections map.
+Created view templates.
+
+Notice the controller added is in plural form.
+
+Right now Geddy doesn't support fancy inflections for figuring out plurals -- it just take the low-fi approach of adding an "s" for plural form.
+
+If you have a specific plural you want to use, just separate your singular and plural forms with a comma when creating your resource:
+
+bc. $ geddy-gen resource person,people
+[ADDED] ./app/models/person.js
+[ADDED] ./app/controllers/people.js
+resources people route added to ./config/router.js
+Updated inflections map.
+
+Once you've got the basic model and controller stub files, you can define your model. Open the model file, and add properties, validations, and methods to it.
+
+h3. Defining your model
