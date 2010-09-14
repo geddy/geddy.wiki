@@ -69,7 +69,8 @@ _only important if you're hacking on Geddy_
 
 finding the first route that matches a request URI / method
 
-bc. r.first('/snow_dogs/5', 'GET' );  // => { controller:'SnowDogs', action: 'show', id: 5 }
+bc. r.first('/snow_dogs/5', 'GET' );
+// => { controller:'SnowDogs', action: 'show', id: 5 }
 
 QS params are to be passed in with the path:
 
