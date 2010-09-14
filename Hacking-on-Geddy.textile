@@ -1,4 +1,4 @@
-First, in the geddy-core directory inside the project directory, you need two symlink to the startserv.js/runserv.js script that run the server:
+First, in the geddy-core directory inside the project directory, you need two symlinks to the startserv.js/runserv.js scripts that run the server:
 
 <pre>
 <code>mde@localhost:~/work/geddy/geddy-core$ ln -s scripts/startserv.js && ln -s scripts/runserv.js</code>
