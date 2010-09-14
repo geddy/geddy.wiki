@@ -1,0 +1,12 @@
+On Ubuntu/Debian Linux:
+
+h3. Install SQLite
+
+sudo apt-get install sqlite3 libsqlite3-dev
+
+h3. Install Orlando Vazquez's async node-sqlite
+
+git clone http://github.com/orlandov/node-sqlite.git
+cd node-sqlite
+node-waf configure
+node-waf build
