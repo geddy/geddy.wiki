@@ -2,8 +2,8 @@ h3. Requirements
 
 Things you'll need (no, these are not included in the two minutes):
 
-* Geddy (See http://geddyjs.org/ for current version)
-* Node.js (See http://geddyjs.org/ for current required version)
+* Geddy (See "http://geddyjs.org/":http://geddyjs.org/ for current version)
+* Node.js (See "http://geddyjs.org/":http://geddyjs.org/ for current required version)
 * SQLite, PostgreSQL, CouchDB
 * Database bindings for Node (see docs for setting up "SQLite":http://wiki.github.com/mde/geddy/install-sqlite-and-node-sqlite or "Postgres":http://wiki.github.com/mde/geddy/install-postgresql-and-node_postgres) CouchDB does not require database bindings.
 
