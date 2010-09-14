@@ -1,28 +1,17 @@
-First, in the root of the geddy project directory, you need a symlink to the runserv.js script that runs the server:
+First, in the geddy-core directory inside the project directory, you need two symlink to the startserv.js/runserv.js script that run the server:
 
 <pre>
-<code>mde@localhost:~/work/geddy$ ln -s scripts/runserv.js</code>
+<code>mde@localhost:~/work/geddy/geddy-core$ ln -s scripts/startserv.js && ln -s scripts/runserv.js</code>
 </pre>
 
-You need an app to run Geddy inside, so next use the <code>geddy-gen</code> utilty to create an app:
+Then, inside your app directory, run geddy with the -x switch, passing it the location of your Geddy source directory.
 
 <pre>
-<code>mde@localhost:~/work$ geddy-gen app bytor
-Created app bytor.
-mde@localhost:~/work$ cd bytor/
-mde@localhost:~/work/bytor$ geddy-gen resource snow_dogs
-[ADDED] ./app/controllers/snow_dogs.js
-resources snow_dogs route added to ./config/router.js
-Created view templates.</code>
+<code>$ cd ~/work/bytor/
+$ geddy -x ../geddy
+Geddy worker (pid 17978) running from source (../geddy/) at port 4000 (development mode)</code>
 </pre>
 
-When you're developing on Geddy, you'll probably blow this app away and re-create it from time to time.
+This will get you up and running so you can hack on Geddy, and see the changes without having to do the build/install dance every time.
 
-Lastly, in the new app directory, you can start up Geddy with a command similar to what's in the <code>geddy</code> utility for starting the server. You'll use the NODE_PATH environment variable to tell node to use the Geddy code in the current directory, instead of the default location of ~/.node_libraries:
-
-<pre>
-<code>mde@localhost:~/work/bytor$ export NODE_PATH=../geddy; node ~/work/geddy/geddy-core/runserv.js `pwd`
-Server running at http://127.0.0.1:8000/</code>
-</pre>
-
-This is a pretty hacky way to do it, but it will get you up and running so you can hack on Geddy, and see the changes without having to do the build/install dance every time.
+Eventually the requirement for symlinks will go away as well. This needs to be easier.
