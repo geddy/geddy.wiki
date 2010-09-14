@@ -1,14 +1,14 @@
-h3. Overview
+h2. Overview
 
 Geddy models work similarly to the model component in ORMs like DataMapper, ActiveRecord, SQLAlchemy, or Django's models.
 
 With Geddy models, the models are defined in the model files, not in a database schema.
 
-h3. Getting started
+h2. Getting started
 
 For getting set up with a development environment, see "The two-minute Geddy app.":http://wiki.github.com/mde/geddy/the-two-minute-geddy-app
 
-h3. Creating resources
+h2. Creating resources
 
 In the root of your app directory, use 'geddy-gen resource' and the name of your resource, in singular form, in 'snake case' -- i.e., lowercase with underscores:
 
@@ -33,4 +33,61 @@ Updated inflections map.
 
 Once you've got the basic model and controller stub files, you can define your model. Open the model file, and add properties, validations, and methods to it.
 
-h3. Defining your model
+h2. Defining your model
+
+A basic model looks like this:
+
+bc. var SnowDog = function () {
+};
+exports.SnowDog = SnowDog;
+
+h3. Properties
+
+You can add properties with the 'property' method.
+
+bc. var SnowDog = function () {
+  this.property('tobesOfHades', 'string' {required: true});
+  this.property('soundTheKnell', 'string' {length: {min: 3}});
+  this.property('flickeringTorchlight', 'number');
+  this.property('signOfEth', 'boolean');
+};
+exports.SnowDog = SnowDog
+
+Datatypes supported include:
+
+* string
+* number
+* int
+* boolean
+* object
+* array
+* datetime
+* date
+* time
+
+There are a few triggers you can pass as options to your 'property' calls that will add validations:
+
+* required -- Set to true, will create a validatesPresent validation.
+* length -- Can be passed an exact number or a key/value object with 'min' and 'max' properties. This will create a validatesLength validation.
+
+h3. Validations
+
+You can create validations for different properties:
+
+bc. var SnowDog = function () {
+  this.property('tobesOfHades', 'string');
+  this.property('soundTheKnell', 'string');
+  this.property('flickeringTorchlight', 'number');
+  this.property('signOfEth', 'boolean');
+  this.validatesPresent('tobesOfHades');
+  this.validatesLength('soundTheKnell', {min: 3});
+};
+exports.SnowDog = SnowDog
+
+Validations supported are:
+
+* validatesPresent(fieldName);
+* validatesFormat(fieldName, regExp);
+* validatesLength(fieldName, [length or object with min/max keys]);
+* validatesConfirmed(fieldName, confirmFieldName);
+* validatesWithFunction(fieldName, functionThatReturnsTrueOrFalse);
