@@ -4,10 +4,10 @@ Things you'll need (no, these are not included in the two minutes):
 
 * Geddy (Git HEAD)
 * Node.js (version 0.1.96 "http://nodejs.org/dist/node-v0.1.96.tar.gz":http://nodejs.org/dist/node-v0.1.96.tar.gz)
-* PostgreSQL (other DBs, including noSQL stores to be supported later)
-* node_postgres module ("http://github.com/ry/node_postgres":http://github.com/ry/node_postgres -- install into ~/.node_libraries)
+* SQLite or PostgreSQL (other non-relational stores to come)
+* Database bindings for Node (see docs for "SQLite":http://wiki.github.com/mde/geddy/install-sqlite-and-node-sqlite and "Postgres":http://wiki.github.com/mde/geddy/install-postgresql-and-node_postgres)
 
-NOTE: Your database user must have the ability to create databases and tables.
+NOTE: For Postgres, your database user *must* have the ability to create databases and tables.
 
 h3. Create the app
 
@@ -31,13 +31,29 @@ Go to http://localhost:4000/ -- you should see the following:
 
 h3. DB config
 
-Turn on database support -- only Postgres is currently supported. Edit your development config file:
+Turn on database support. Edit your development config file:
 
 <pre>
 <code>mde@localhost:~/work/bytor$ vi config/environments/development.js</code>
 </pre>
 
-Set the appropriate values in config.database:
+Set the appropriate values in config.database.
+
+SQLite:
+
+<pre>
+<code>var config = new function () {
+  this.detailedErrors = true;
+  this.database = { 
+    adapter: 'sqlite',
+    dbName: 'geddy_db'
+  };
+}();
+
+module.exports = config;</code>
+</pre>
+
+Postgres:
 
 <pre>
 <code>var config = new function () {
@@ -51,10 +67,12 @@ Set the appropriate values in config.database:
   };
 }();
 
-for (var p in config) { this[p] = config[p]; }</code>
+module.exports = config;</code>
 </pre>
 
-Create the database. Remember, your database user has to have enough privileges to create a database.
+Create the database.
+
+Remember, with Postgres, your database user has to have enough privileges to create a database.
 
 <pre>
 <code>mde@localhost:~/work/bytor$ geddy-gen db:create
