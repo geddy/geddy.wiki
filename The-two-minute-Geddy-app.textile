@@ -37,52 +37,7 @@ Turn on database support. Edit your development config file:
 <code>mde@localhost:~/work/bytor$ vi config/environments/development.js</code>
 </pre>
 
-Set the appropriate values in config.database.
-
-SQLite:
-
-<pre>
-<code>var config = new function () {
-  this.detailedErrors = true;
-  this.database = { 
-    adapter: 'sqlite',
-    dbName: 'geddy_db'
-  };
-}();
-
-module.exports = config;</code>
-</pre>
-
-Postgres:
-
-<pre>
-<code>var config = new function () {
-  this.detailedErrors = true;
-  this.database = { 
-    adapter: 'postgresql',
-    hostname: 'localhost',
-    dbName: 'geddy_db',
-    username: 'postgres',
-    password: null
-  };
-}();
-
-module.exports = config;</code>
-</pre>
-
-CouchDB:
-
-<pre>
-<code>var config = new function () {
-  this.detailedErrors = true;
-  this.database = {
-    adapter: 'couchdb'
-    , hostname: 'localhost'
-    , dbName: 'geddy_db'
-    , port: 5984
-  };
-
-}();
+Set the appropriate values in config.database. See "Sample DB configs":http://wiki.github.com/mde/geddy/sample-db-configs
 
 module.exports = config;</code>
 </pre>
