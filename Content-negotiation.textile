@@ -18,7 +18,7 @@ Here's a very simple controller as an example:
 
   this.index = function (params) {
     this.respond({params: params});
-  };  
+  }; 
 
 };
 
@@ -49,12 +49,32 @@ Geddy will try to render a template, looking in app/views/[controller_name] (in 
 
 If the client includes no extension for the request-path, Geddy will try to use the first available format that the client's Accepts will allow.
 
+h3. Setting respondsWith per-action
+
+You can set <code>respondsWith</code> per-action by setting it inside a specific action's method call:
+
+<pre>
+<code>var MovingPictures = function () {
+  this.respondsWith = ['html', 'json', 'js', 'text'];
+
+  this.foo = function (params) {
+    this.respond({params: params});
+  };  
+
+  this.bar = function (params) {
+    this.respondsWith = ['json', 'js'];
+    this.respond({params: params});
+  }; 
+
+};
+
+exports.MovingPictures = MovingPictures;</code>
+</pre>
+
 h3. Explicitly setting format
 
 You can also set the format for a response specifically by passing it to <code>respond</code>, like this:
 
 <pre>
-<code>
-    this.respond({params: params}, 'json');
-</code>
+<code>this.respond({params: params}, 'json');</code>
 </pre>
