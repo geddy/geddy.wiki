@@ -2,7 +2,7 @@ Writing tests is simple an easy with Ernest!
 
 Example:
 
-Start by requiring the Ernest module.  Path may need to be altered depending on location test files.
+Start by requiring the Ernest module.  Path may need to be altered depending on location of test files.
 <pre>
 var ernest = require('geddy/geddy-core/scripts/ernest');
 </pre>
