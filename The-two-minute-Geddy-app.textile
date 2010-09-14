@@ -37,7 +37,7 @@ Turn on database support. Edit your development config file:
 <code>mde@localhost:~/work/bytor$ vi config/environments/development.js</code>
 </pre>
 
-Set the appropriate values in config.database. See "Sample DB configs":http://wiki.github.com/mde/geddy/sample-db-configs
+Set the appropriate values in config.database. See "Sample DB configs.":http://wiki.github.com/mde/geddy/sample-db-configs
 
 module.exports = config;</code>
 </pre>
