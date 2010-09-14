@@ -81,6 +81,6 @@ h2. Caveats
 
 optional groups CANNOT currently be nested - this will likely freak it right out
 
-by default, all keys in a route are subjected to the regex match /[\w\-]+/ EXCEPT controller & action, which have the limitation that they may not begin with a numeric digit: /[a-zA-Z\-\_][\w\-]+/
+by default, all keys in a route are subjected to the regex match /[\w\-]+\/ EXCEPT controller & action, which have the limitation that they may not begin with a numeric digit: /[a-zA-Z\-\_][\w\-]+/
 
 as of this moment, I have done VERY LITTLE testing. We'll work on that next, but in the meantime the router may explode with extreme prejudice at any moment.
