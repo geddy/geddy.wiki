@@ -18,7 +18,7 @@ Here's a very simple controller as an example:
 
 };
 
-exports.MovingPictures = MovingPictures;
+exports.MovingPictures = MovingPictures;</code>
 </pre>
 
 The formatting code for Geddy is pretty simple. There are some formats available by default. Note that the format-keys are not the same as the file extensions for those formats.
