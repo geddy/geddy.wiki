@@ -27,7 +27,7 @@ exports.MovingPictures = MovingPictures;</code>
 
 h3. Built-in formats
 
-The formatting code for Geddy is pretty simple. There are some formats available by default. Formats are the same as the file extension.
+The formatting code for Geddy is pretty simple. There are some basic formats built in to Geddy. Formats are the same as the file extension.
 
 *1. Text ('txt')  (.txt extension)*
 
