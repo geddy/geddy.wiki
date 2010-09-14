@@ -4,9 +4,9 @@ h3. Install SQLite
 
 sudo apt-get install sqlite3 libsqlite3-dev
 
-h3. Install Orlando Vazquez's async node-sqlite
+h3. Install node-sqlite
 
-git clone http://github.com/orlandov/node-sqlite.git
+git clone http://github.com/grumdrig/node-sqlite.git
 cd node-sqlite
 node-waf configure
 node-waf build
