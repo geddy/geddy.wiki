@@ -92,13 +92,13 @@ Go to http://localhost:4000/snow_dogs.html. You should see the following:
 
 h3. Model properties, etc.
 
-Kill the server (Ctrl+c), and set up your model as desired.
+Kill the server (Ctrl+c), and change your model as desired.
 
 <pre>
 <code>mde@localhost:~/work/bytor$ vi app/models/snow_dog.js</code>
 </pre>
 
-Add some properties:
+Add some properties, validations, methods:
 
 <pre>
 <code>var SnowDog = function () {
