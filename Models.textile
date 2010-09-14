@@ -91,3 +91,19 @@ Validations supported are:
 * validatesLength(fieldName, [length or object with min/max keys]);
 * validatesConfirmed(fieldName, confirmFieldName);
 * validatesWithFunction(fieldName, functionThatReturnsTrueOrFalse);
+
+h3. Methods
+
+You can define methods either directly in the constructor function for your model, or hang them on the prototype:
+
+bc. var SnowDog = function () {
+  this.property('tobesOfHades', 'string');
+  this.property('soundTheKnell', 'string');
+  // Instances will get this method
+  this.someMethod = function () {
+  };
+};
+// Instances get this one too
+SnowDog.prototype.someOtherMethod = function () {
+};
+exports.SnowDog = SnowDog
