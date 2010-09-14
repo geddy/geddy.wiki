@@ -21,7 +21,7 @@ var myTests = {
 };
 </pre>
 
-Pass your test object to Ernest
+And, for the last bit, pass your new test to Ernest:
 <pre>
   ernest.execute(myTests);
 </pre>
