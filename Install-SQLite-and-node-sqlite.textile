@@ -6,7 +6,9 @@ sudo apt-get install sqlite3 libsqlite3-dev
 
 h3. Install node-sqlite
 
-git clone http://github.com/grumdrig/node-sqlite.git
+Currently you need to clone mde's branch of node-sqlite, which is up to date with the latest Node.
+
+git clone http://github.com/mde/node-sqlite.git
 cd node-sqlite
 node-waf configure
 node-waf build
