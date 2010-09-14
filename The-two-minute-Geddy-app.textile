@@ -1,0 +1,138 @@
+Things you'll need (no, these are not included in the two minutes):
+
+* Geddy (Git HEAD)
+* Node.js (version 0.1.96 "http://nodejs.org/dist/node-v0.1.96.tar.gz":http://nodejs.org/dist/node-v0.1.96.tar.gz)
+* PostgreSQL (other DBs, including noSQL stores to be supported later)
+* node_postgres module ("http://github.com/ry/node_postgres":http://github.com/ry/node_postgres -- install into ~/.node_libraries)
+
+NOTE: Your database user must have the ability to create databases and tables.
+
+Create your Geddy app:
+
+<pre>
+<code>mde@localhost:~/work$ geddy-gen app bytor
+Created app bytor.</code>
+</pre>
+
+Check your app is running:
+
+<pre>
+<code>mde@localhost:~/work/bytor$ geddy
+Geddy running at port 4000 (development mode)</code>
+</pre>
+
+Go to http://localhost:4000/ -- you should see the following:
+
+"Attention all planets of the Solar Federation"
+
+Turn on Postgres support. Edit your development config file:
+
+<pre>
+<code>mde@localhost:~/work/bytor$ vi config/environments/development.js</code>
+</pre>
+
+Set the appropriate values in config.database:
+
+<pre>
+<code>var config = new function () {
+  this.detailedErrors = true;
+  this.database = { 
+    adapter: 'postgresql',
+    hostname: 'localhost',
+    dbName: 'geddy_db',
+    username: 'postgres',
+    password: null
+  };
+}();
+
+for (var p in config) { this[p] = config[p]; }</code>
+</pre>
+
+Create the database. Remember, your database user has to have enough privileges to create a database.
+
+<pre>
+<code>mde@localhost:~/work/bytor$ geddy-gen db:create
+Creating DB for development.js...</code>
+</pre>
+
+Create your model stub:
+
+<pre>
+<code>mde@localhost:~/work/bytor$ geddy-gen resource snow_dog
+[ADDED] ./app/models/snow_dog.js
+[ADDED] ./app/controllers/snow_dogs.js
+resources snow_dogs route added to ./config/router.js
+Updated inflections map.
+Created view templates.</code>
+</pre>
+
+Test your model stub:
+
+<pre>
+<code>mde@localhost:~/work/bytor$ geddy
+Geddy running at port 4000 (development mode)</code>
+</pre>
+
+Go to http://localhost:4000/snow_dogs.html. You should see the following:
+
+    Params
+
+        * extension: html
+        * controller: SnowDogs
+        * action: index
+        * method: GET
+
+Kill the server (Ctrl+c), and set up your model as desired.
+
+<pre>
+<code>mde@localhost:~/work/bytor$ vi app/models/snow_dog.js</code>
+</pre>
+
+Add some properties:
+
+<pre>
+<code>var SnowDog = function () {
+
+  this.property('login', 'string', {required: true});
+  this.property('password', 'string', {required: true});
+  this.property('lastName', 'string');
+  this.property('firstName', 'string');
+
+  this.validatesPresent('login');
+  this.validatesFormat('login', /[a-z]+/, {message: 'Subdivisions!'});
+  this.validatesLength('login', {min: 3});
+  // Use with the name of the other parameter to compare with
+  this.validatesConfirmed('password', 'confirmPassword');
+  // Use with any function that returns a Boolean
+  this.validatesWithFunction('password', function (s) { 
+      return s.length > 0;
+  });
+
+  // Can define methods for instances like this
+  this.someMethod = function () {
+    // Do some stuff
+  };
+
+};
+
+exports.SnowDog = SnowDog;</code>
+</pre>
+
+Generate your scaffold from the model file you just edited:
+
+<pre>
+<code>mde@localhost:~/work/bytor$ geddy-gen scaffold snow_dog
+Created client-side model JavaScript files.
+Created controller and views for snow_dog.</code>
+</pre>
+
+Fire up the server again:
+
+<pre>
+<code>mde@localhost:~/work/bytor$ geddy
+Geddy running at port 4000 (development mode)</code>
+</pre>
+
+Go to http://localhost:4000/snow_dogs.html, and start creating, editing, removing items.
+
+That's it.
