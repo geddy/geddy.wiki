@@ -1,5 +1,5 @@
 Geddy is a modular, full-service webapp-development framework built on Node.js.
 
-The "README":http://github.com/mde/geddy/blob/master/README.markdown or "The two-minute Geddy app":http://wiki.github.com/mde/geddy/the-two-minute-geddy-app are good places to start.
+The "README":http://github.com/mde/geddy/blob/master/README.markdown or "The two-minute Geddy app":http://wiki.github.com/mde/geddy/the-two-minute-geddy-app are good places to start, or see the "wiki page index":https://github.com/mde/geddy/wiki/_pages for what else is here.
 
 We also have a "mailing list":http://groups.google.com/group/geddy if the documentation isn't helpful enough.
