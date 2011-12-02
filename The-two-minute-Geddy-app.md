@@ -14,7 +14,7 @@ h3. Create the app
 Create your Geddy app:
 
 <pre>
-<code>mde@localhost:~/work$ geddy-gen app bytor
+<code>mde@localhost:~/work$ geddy app bytor
 Created app bytor.</code>
 </pre>
 
