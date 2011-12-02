@@ -34,7 +34,7 @@ Go to http://localhost:4000/ -- you should see the following:
 Turn on database support. Edit your development config file:
 
 ```bash
-mde@localhost:~/work/bytor$ vi config/environments/development.js
+mde@localhost:~/work/bytor$ vi config/development.js
 ```
 
 Set the appropriate values in config.database. See "Sample DB configs.":http://wiki.github.com/mde/geddy/sample-db-configs
