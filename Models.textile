@@ -4,10 +4,6 @@ Geddy models work similarly to the model component in ORMs like DataMapper, Acti
 
 With Geddy models, the models are defined in the model files, not in a database schema.
 
-h2. Getting started
-
-For getting set up with a development environment, see "The two-minute Geddy app.":http://wiki.github.com/mde/geddy/the-two-minute-geddy-app
-
 h2. Creating resources
 
 In the root of your app directory, use 'geddy resource' and the name of your resource, in singular form, in 'snake case' -- i.e., lowercase with underscores:
