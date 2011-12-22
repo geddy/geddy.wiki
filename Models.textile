@@ -26,7 +26,7 @@ A basic model looks like this:
 
 bc. var SnowDog = function () {
 };
-exports.SnowDog = SnowDog;
+SnowDog = geddy.model.register('SnowDog', SnowDog);
 
 h3. Properties
 
