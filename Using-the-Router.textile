@@ -1,6 +1,6 @@
 h2. Generating Routes
 
-bc. r = new Router();
+bc. var r = new geddy.RegExpRouter();
 
 a very simple route:
 
