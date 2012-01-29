@@ -8,7 +8,7 @@ h2. Creating resources
 
 In the root of your app directory, use 'geddy resource' and the name of your resource, in singular form, in 'snake case' -- i.e., lowercase with underscores:
 
-bc. $ geddy-gen resource snow_dog
+bc. $ geddy resource snow_dog
 [ADDED] ./app/models/snow_dog.js
 [ADDED] ./app/controllers/snow_dogs.js
 Resource snow_dogs route added to ./config/router.js
