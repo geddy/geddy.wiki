@@ -500,4 +500,4 @@ If you want to explore a little more, here are some other things you could do:
 
 - Change the `Main#index` route to point to the `Todos#index` action (hint, check out `config/router.js`)
 - Add some logging with `geddy.log`
-- Set up metrics by running `mkdir node_modules && npm install metrics`, and set `metrics: { port: 4001 }` in your 'config/environment.js` file
+- Set up metrics by running `mkdir node_modules && npm install metrics`, and set `metrics: { port: 4001 }` in your `config/environment.js` file
