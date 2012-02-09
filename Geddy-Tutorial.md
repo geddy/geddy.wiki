@@ -129,9 +129,11 @@ For the `title` property, we made sure that the property is always present and w
 
 For the 'status' property, we used a function to validate that the property is always set to either `open` or `done`.
 
-##Creating a Todo model adapter
+For more information about Geddy's Models, you can check out the [Model wiki page](https://github.com/mde/geddy/wiki/Models).
 
-Now that we've set up our `todo` model, we can create somewhere to store our models. For the purposes of this tutorial, we're just going to hang a `todos` array off of our global `geddy` object. If you want to make this app more robust after the tutorial, persistence might be a good place to start.
+##Creating a Todo model-adapter
+
+Now that we've set up our `todo` model, we can create somewhere to store our models. For the purposes of this tutorial, we're just going to keep the data in memory. We'll hang a `todos` array off of our global `geddy` object to stick the data in. If you want to make this app more robust after the tutorial, you could write an adapter to put your data in a SQL database, or Redis, or even just write it to a text-file.
 
 ###Editing your init.js file
 Open up your `config/init.js` file. All that should be in there now is a global uncaught exception handler.
@@ -148,10 +150,10 @@ Right after that block of code, lets hang our array off the `geddy` global:
 
     geddy.todos = [];
 
-There, now we've got a place to store our `todo`'s (at least until the server restarts).
+There, now we've got a place to store our `todo`'s. This is in your application-memory, so it will disappear when you restart the server.
 
 ###Creating the model adapter
-A model adapter is used as a go-between for models and data sources. Our data source is pretty simple (just and array!), so writing our model adapter should be pretty simple too.
+A model-adapter provides the basic CRUD methods a model needs. Our data source is pretty simple (just an array!), so writing our model adapter should be pretty simple too.
 
 Create a directory in `lib` called `model_adapters`
 
@@ -171,7 +173,7 @@ exports.Todo = Todo;
 ```
 
 ### Require the model adapter in init.js
-So we set up a new `Todo` model adapter object. It's pretty barren right now, but we'll get to that soon. For now, we'll have to go back to `init.js` to add this model adapter into our app. After the `geddy.todos = [];` in `config/init.js` add these two lines:
+So we set up a new `Todo` model-adapter object. It's pretty barren right now, but we'll get to that soon. For now, we'll have to go back to `init.js` and add some code so that it's loaded into our app when it starts up. After the `geddy.todos = [];` in `config/init.js` add these two lines:
 
 ```
 geddy.model.adapter = {};
@@ -179,7 +181,7 @@ geddy.model.adapter.Todo = require(process.cwd() + '/lib/model_adapters/todo').T
 ```
 <blockquote>We're working on making this nicer.</blockquote>
 
-We created a blank model adapter object, and add the `Todo` model adapter onto it.
+We created a blank model-adapter object, and add the `Todo` model-adapter onto it.
 
 ##Saving todos
 Now that we have our model and model adapter in place, we can start in on the app logic. Lets start with adding to do items to our to do list.
@@ -206,7 +208,7 @@ this.create = function (req, resp, params) {
 };
 ```
 
-Pretty simple right? We stubbed it out for you. So lets modify it a little bit:
+Pretty simple, right? It's stubbed it out for you. So let's modify it a little bit:
 
 ```
 this.create = function (req, resp, params) {
@@ -220,7 +222,11 @@ this.create = function (req, resp, params) {
 };
 ```
 
-First, we create a new instance of the `Todo` model with `geddy.model.Todo.create`, passing in the title that our form will post up to us, and setting up the defaults for the id and status. Then we check to see if the model passed validation, if it did, we call the `save` method that we created on the model adapter and redirect the user back to the `/todos` route. If it didn't pass validation, we redirect the user back to the `/todos/add` route and pass an error as a query parameter. Geddy has sessions too, so this might be another good spot to improve the codebase after the tutorial.
+First, we create a new instance of the `Todo` model with `geddy.model.Todo.create`, passing in the title that our form will post up to us, and setting up the defaults for the id and status.
+
+Then we check to see if the model passed validation, if it did, we call the `save` method that we created on the model adapter and redirect the user back to the `/todos` route. If it didn't pass validation, we redirect the user back to the `/todos/add` route and pass an error as a query parameter.
+
+Geddy has built-in sessions too, so this might be another good spot to improve your app after you finish the tutorial.
 
 ###Edit add.html.ejs
 
@@ -259,13 +265,13 @@ All we're doing here is adding in a heading and a form. We set the form's `actio
 
 <blockquote><h4>Sidenote:</h4> If you want to make this a little prettier, you can copy the [example app's style.css file](https://github.com/mde/geddy/blob/master/examples/todo_app/public/css/style.css) into your app.</blockquote>
 
-The other stuff is pretty self explanatory - we check to see if the error param is there, and if it is, display an error message. If not, we show some placeholder text.
+The other stuff is pretty self explanatory -- check to see if the error param is there, and if it is, display an error message. If not, show some placeholder text.
 
-Go ahead and visit http://localhost:4000/todos/add to see your template in action. Create a to do item while you're at it.
+Go ahead and visit http://localhost:4000/todos/add to see your template in action. Create a To Do item while you're at it.
 
 ##Listing all todos
 
-Now that we have user input to do items being added into our `geddy.todos` array, we should probably list them somewhere. Lets start in on the `index` action in the `todos` controller.
+Now that we have user-input To Do items being added into our `geddy.todos` array, we should probably list them somewhere. Lets start in on the `index` action in the `todos` controller.
 
 ###Edit the index action to show all todos
 Open up `/app/controllers/todos.js` again and take a look at the `index` action. It should look something like this:
@@ -276,7 +282,7 @@ this.index = function (req, resp, params) {
 };
 ```
 
-This part is really simple, just replace the `params` property in the template variable object with a `todos` property and set it to `geddy.todos`.
+This part is really simple, just replace the `params` property in the template variable object with a `todos` property and set it to `geddy.todos`, to pass that list down into your view.
 
 ```
 this.index = function (req, resp, params) {
@@ -284,7 +290,7 @@ this.index = function (req, resp, params) {
 };
 ```
 
-Thats it for the controller, now onto the view.
+That's it for the controller, now onto the view.
 
 ###edit index.html.ejs
 Take a look at `/app/views/todos/index.html.ejs`, it should look like this:
@@ -300,7 +306,7 @@ Take a look at `/app/views/todos/index.html.ejs`, it should look like this:
 </div>
 ```
 
-Looks a lot like the `add.html.ejs` template doesn't it. Again, we won't need the params stuff here, so take that out, and make your `index.html.ejs` template look like this:
+Looks a lot like the `add.html.ejs` template doesn't it. Again, we won't need the params boilerplate here, so take that out, and make your `index.html.ejs` template look like this:
 
 ```
 <div class="hero-unit">
@@ -340,7 +346,7 @@ var Todo = new (function () {
 exports.Todo = Todo;
 ```
 
-Lets add a `load` method to this adapter:
+Lets define a `load` method in this adapter, for getting one of the todos from the list:
 
 ```
 var Todo = new (function () {
@@ -364,7 +370,9 @@ var Todo = new (function () {
 exports.Todo = Todo;
 ```
 
-This `load` method takes an `id` and a `callback`. It loops through the items in `geddy.todos` and checks to see if the current item's `id` matches the passed in `id`. If it does, it calls the callback, passing the `todo` item back. If it doesn't find a match, it called the callback with a blank object. Now we need to use this method in the `todos` controller's show action.
+This `load` method takes an `id` and a `callback`. It loops through the items in `geddy.todos` and checks to see if the current item's `id` matches the passed in `id`. If it does, it calls the callback, passing the `todo` item back. If it doesn't find a match, it calls the callback with a blank object. Now we need to use this method in the `todos` controller's show action.
+
+This is a simple example that finds a single item by iterating the entire collection, but you could write an adapter that does a SQL-call to a database, or makes an API-call to a Web service.
 
 ###Edit the show action to find a todo
 Open up your `todos` controller again and take a look at it's `show` action. It should look something like this:
@@ -402,7 +410,7 @@ Open up `/app/views/todos/show.html.ejs`, it should look like this:
 </div>
 ```
 
-Once again we're not going to need the params block, so lets remove it. Make your `show.html.ejs` look like this:
+Once again we're not going to need the params boilerplate, so lets remove it. Make your `show.html.ejs` look like this:
 
 ```
 <div class="hero-unit">
@@ -435,7 +443,7 @@ Once again we're not going to need the params block, so lets remove it. Make you
 </div>
 ```
 
-We're doing a few more complicated things now. First off, you'll notice that we've got a script block in there. We thought we'd show you that you can do all this with ajax as well.
+We're doing a few more complicated things now. First off, you'll notice that we've got a script block in there. It's nice to see that you can do all this with Ajax as well.
 
 This template is basically a big if statement. If the status is `open`, display the title of the `todo` and a button to finish it. It's got a hidden form in there as well, this is where the `PUT` request to `/todos/:id` get's it's data.
 
@@ -470,10 +478,10 @@ Lets edit it to look like this:
   }
 ```
 
-We'll loop over all the `todo`'s in `geddy.todos` and if the id is already there, replace that `todo` with the new `todo` instance. If you were hooked up to a real DB here, you'd want to use it's update functionality instead.
+This loops over all the `todo`'s in `geddy.todos` and if the id is already there, replace that `todo` with the new `todo` instance. If you were hooked up to a real DB here, you'd do a SQL UPDATE or similar here instead.
 
 ###Edit the update action to find a todo, change the status, and save it
-Alright, now that we have our `save` method in order, lets edit the `update` action in the `todos` controller. It should look something like this right now:
+All right, now that we have our `save` method in order, lets edit the `update` action in the `todos` controller. It should look something like this right now:
 
 ```
 this.update = function (req, resp, params) {
@@ -495,7 +503,7 @@ this.update = function (req, resp, params) {
 };
 ```
 
-We're taking the id that we sent up via the ajax `PUT` request on the `show` page and using the `load` method that we created earlier to find a `todo` item. Then we're setting it's `status` to be what we sent up in the params ('done'). Then we use the `save` method that we just updated to save over the existing `todo` item. Then, in case this isn't coming from an ajax request, we're redirecting the request over to the `show` action.
+We're taking the id that we sent up via the Ajax `PUT` request on the `show` page and using the `load` method that we created earlier to find a `todo` item. Then we're setting its `status` to be what we sent up in the params ('done'). Then we use the `save` method that we just updated to save over the existing `todo` item. Then, in case this isn't coming from an Ajax request, we're redirecting the request over to the `show` action (hooray for progressive enhancment).
 
 ##Conclusion
 At this point you should have a working To Do List app!
@@ -504,4 +512,4 @@ If you want to explore a little more, here are some other things you could do:
 
 - Change the `Main#index` route to point to the `Todos#index` action (hint, check out `config/router.js`)
 - Add some logging with `geddy.log`
-- Set up metrics by running `mkdir node_modules && npm install metrics`, and set `metrics: { port: 4001 }` in your `config/environment.js` file
+- Set up metrics by running `npm install metrics`, and uncomment the metrics entry (`metrics: { port: 4001 }`) in your `config/environment.js` file
