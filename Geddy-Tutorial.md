@@ -11,7 +11,6 @@ We'll cover:
 - How to use init.js in your app's startup
 - How views in Geddy work
 - How to use controllers to tie everything together
-- How to set up custom routes
 
 ##Installing Geddy:
 
