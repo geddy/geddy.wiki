@@ -497,6 +497,7 @@ We're taking the id that we sent up via the ajax `PUT` request on the `show` pag
 At this point you should have a working To Do List app!
 
 If you want to explore a little more, here are some other things you could do:
+
 - Change the `Main#index` route to point to the `Todos#index` action (hint, check out `config/router.js`)
 - Add some logging with `geddy.log`
 - Set up metrics by running `mkdir node_modules && npm install metrics`, and set `metrics: { port: 4001 }` in your 'config/environment.js` file
