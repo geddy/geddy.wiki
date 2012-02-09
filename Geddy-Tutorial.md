@@ -4,11 +4,11 @@ In this tutorial we'll go over how to get Geddy installed, and how to create an 
 We'll cover:
 
 - How to generate an app
-- Setting up a resource for us to use
-- Review how to use Bootstrap to automatically make a mobile version of your app
-- Using Geddy Models
-- Using a model adapter to interact with your data
-- How to use init.js in your app
+- Setting up a RESTful resource for your app
+- Review how to use Bootstrap to make a mobile version of your app, automatically
+- Using Geddy models
+- Using a model-adapter to interact with your data
+- How to use init.js in your app's startup
 - How views in Geddy work
 - How to use controllers to tie everything together
 - How to set up custom routes
@@ -17,12 +17,14 @@ We'll cover:
 
 First, make sure that you have [node](http://nodejs.org) installed on your machine.
 
-Next, install Jake and Geddy. Jake is a task system written in Javascript similar to Ruby's Rake.
+Next, install Jake and Geddy. Jake is a Javascript build-tool similar to Ruby's Rake.
 
     $> npm install -g jake geddy
 
+(Note running this command may require super-user access, i.e., `sudo`.)
+
 ##Create Your first app
-Now lets use the `geddy` executable to generate a basic app structure.
+Now use the `geddy` executable to generate a basic app-structure.
 
     $> geddy app todo_app
 
@@ -34,7 +36,7 @@ To start your app, all you need to do is `cd` into your app's directory and run 
     $> cd todo_app
     $> geddy
 
-Geddy will default to running in development mode, which means your server will output all unhandled errors output debug logs.
+Geddy will default to running in development mode, which means your server directs all its output to the console, instead of to logs.
 
 ##Check out your app
 After running the `geddy` command, your app should be running on port 4000. Visit http://localhost:4000 in your browser to see your app.
@@ -45,7 +47,7 @@ After running the `geddy` command, your app should be running on port 4000. Visi
 - OR resize your browser to at least 480px wide
 
 ##Generate a resource
-Now, lets actually get started building our To Do list manager. First, we'll need to generat the `todo` resource. We do this using the `geddy` executable as well:
+Now that we have a basic app-layout, let's get started building our To Do List manager. First, we'll need to generate the `todo` resource. We do this using the `geddy` executable as well:
 
     geddy resource todo
 
@@ -74,14 +76,16 @@ Now, lets run the app again:
 You should be able to see your new resource's index veiw at http://localhost:4000/todos
 
 ##Creating the Todo model
-We're ready to start in on modeling our data. Geddy provides us with some pretty cool tools to do this:
+Now we're ready to start modeling our data. Geddy provides us with some pretty cool tools to do this:
 
 - Validation
 - Typed Data
 - Instance Methods
 - Static Methods
 
-Go ahead and open up `app/models/todo.js`. Read through the commented out code there if you'd like to learn a little more. We'll be writing our model from scratch for this tutorial, so lets leave that commented out (it's been deleted in the example app.)
+These tools should look familiar to anyone who's used an ORM-system like Ruby's ActiveRecord, or DataMapper.
+
+Go ahead and open up `app/models/todo.js`. Read through the commented out code there for some ideas on what you can do with models. We'll be writing our model from scratch for this tutorial, so lets leave that commented out. (It's been deleted in the example app.)
 
 So, minus the commented out code, you should have a file that looks like this:
 
@@ -96,8 +100,8 @@ Todo = geddy.model.register('Todo', Todo);
 
 Let's add three properties onto the `todo` model:
 
-- Title
-- Status
+- title
+- status
 - id
 
 To do this all we have to do is add some `this.property`'s onto the model function:
@@ -108,9 +112,9 @@ this.property('status', 'string', {required: true});
 this.property('id', 'string', {required: true})
 ```
 
-The first argument of the property method is the name of the property you want to define, the second is the data type, and the third is an options object. We want all of ours to be required, so we made sure that our options object has `required` set to `true`.
+The first argument of the property method is the name of the property you want to define, the second is the data type, and the third is an options object which can contain shortcuts for validation. We want all of ours to be required, so we made sure that our options object has `required` set to `true`.
 
-While we're here, lets set up some validations:
+There's also more detailed validation API. While we're here, lets use that API to set up some more validations:
 
 ```
 this.validatesPresent('title');
