@@ -55,6 +55,7 @@ Other properties are data-store specific.
       , servers: ['127.0.0.1:11211']
       , key: 'sid'
       , expiry: 14 * 24 * 60 * 60
+      }
 
 **Redis**
 
@@ -62,12 +63,12 @@ Other properties are data-store specific.
     , sessions: {                                                                         
         store: 'redis'                                                                    
       , server: {                                                                         
-            host : "127.0.0.1"                                                            
-          , port : 6379                                                                   
-          , opts : {}                                                                     
-          , auth : "megasecret" // [optional] password                                    
-          , ns  : "sess:" // redis key prefix                                             
-      }                                                                                   
+          host : "127.0.0.1"                                                            
+        , port : 6379                                                                   
+        , opts : {}                                                                     
+        , auth : "megasecret" // [optional] password                                    
+        , ns  : "sess:" // redis key prefix                                             
+        }                                                                                   
       , key: 'sid'                                                                        
       , expiry: 14 * 24 * 60 * 60  
-
+      }
