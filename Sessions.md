@@ -1,6 +1,12 @@
+### Overview
+
+Geddy has sessions built in. This gives you a way to associate data with a particular visitor to your app, and have that data persist between requests.
+
+Note that if you use sessions, there will be a session created for each visitor to your app. This is not the same thing as an authenticated user. Of course if you wish, once you've authenticated users, you can save their authenticated status in the session.
+
 ### Session data-stores
 
-Geddy has sessions built in, and offers a number of different ways to persist session-data:
+Geddy offers a number of different ways to persist session-data:
 
 * **Memory** (the default): useful mostly for development. Session-data is saved at the worker-process level, so in-memory sessions cannot be used with a Geddy app and multiple worker-processes. Also, all sessions disappear when the app is restarted.
 
@@ -11,6 +17,8 @@ Geddy has sessions built in, and offers a number of different ways to persist se
 * **Redis**: Requires a Redis server or cluster. Uses [Matt Ranney's 'redis' module](https://github.com/mranney/node_redis).
 
 You will probably want to develop with in-memory sessions, and use cookie, Memcache, or Redis sessions for production (depending on how much data you want to save in the session).
+
+If you don't wish to use sessions, simple set the 'sessions' property in your application's configuration to `null`.
 
 ### Using sessions
 
