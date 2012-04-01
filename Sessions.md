@@ -48,12 +48,12 @@ Other properties are data-store specific.
 ### Sample configurations
 
 **Memcache**
-    ...
+
     // 'servers' is your array of Memcache servers.
     , sessions: {
         store: 'memcache'
       , servers: ['127.0.0.1:11211']
       , key: 'sid'
       , expiry: 14 * 24 * 60 * 60
-    ....
+
     
