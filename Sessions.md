@@ -39,7 +39,6 @@ Session-data is saved into the data-store at the end of the request/response cyc
 
 Each type of data-store will have its own specific config-properties, but there are a few that are common to all types:
 
-* **'store'**: The type of data-store (e.g., 'memcache', 'cookie')
-* **'key'**: The name used for the session-identifier cookie
-* **'expiry'**: How long a session will last if it goes unrefreshed
-
+* **'store'**: The type of data-store (e.g., 'memcache', 'cookie'). Default is 'memory'.
+* **'key'**: The name used for the session-identifier cookie. Default is 'sid'.
+* **'expiry'**: How long a session will last (in seconds) if it goes unrefreshed. Default is two weeks.
