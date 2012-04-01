@@ -1,3 +1,5 @@
+### Session data stores
+
 Geddy has sessions built in, and offers a number of different ways to persist session-data:
 
 * **Memory** (the default): useful mostly for development. Session-data is saved at the worker-process level, so in-memory sessions cannot be used with a Geddy app and multiple worker-processes. Also, all sessions disappear when the app is restarted.
@@ -9,3 +11,25 @@ Geddy has sessions built in, and offers a number of different ways to persist se
 * **Redis**: Requires a Redis server or cluster. Uses [Matt Ranney's 'redis' module](https://github.com/mranney/node_redis).
 
 You will probably want to develop with in-memory sessions, and use cookie, Memcache, or Redis sessions for production (depending on how much data you want to save in the session).
+
+### Using sessions
+
+The session-object is available on the Geddy controller-instance, and has a `get` and `set` method. Here's an example of an incrementing counter saved in the session:
+
+    var Main = function () {
+      this.index = function (req, resp, params) {
+        var counter = this.session.get('counter');
+        if (!counter) {
+          counter = 0;
+        }
+        counter++;
+        this.session.set('counter', counter);
+        geddy.log.debug(counter);
+        this.respond(counter, {
+          format: 'txt'
+        });
+      };
+    };
+
+    exports.Main = Main;
+
