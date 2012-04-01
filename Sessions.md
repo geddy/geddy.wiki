@@ -34,3 +34,12 @@ The session-object is available on the Geddy controller-instance, and has a `get
     exports.Main = Main;
 
 Session-data is saved into the data-store at the end of the request/response cycle, before the response is completed. Any I/O required (depending on the specific data-store) is performed asynchronously.
+
+### Session configuration
+
+Each type of data-store will have its own specific config-properties, but there are a few that are common to all types:
+
+* **'store'**: The type of data-store (e.g., 'memcache', 'cookie')
+* **'key'**: The name used for the session-identifier cookie
+* **'expiry'**: How long a session will last if it goes unrefreshed
+
