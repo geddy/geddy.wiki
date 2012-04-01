@@ -1,11 +1,11 @@
 Geddy has sessions built in, and offers a number of different ways to persist session-data:
 
-* Memory (the default): useful mostly for development. Session-data is saved at the worker-process level, so in-memory sessions cannot be used with a Geddy app and multiple worker-processes. Also, all sessions disappear when the app is restarted.
+* **Memory** (the default): useful mostly for development. Session-data is saved at the worker-process level, so in-memory sessions cannot be used with a Geddy app and multiple worker-processes. Also, all sessions disappear when the app is restarted.
 
-* Cookie: Session-data is passed back and forth in (encrypted) cookies in the request/response. Sessions will persist when the app restarts, but the amount of data you can save in a session is much more limited.
+* **Cookie**: Session-data is passed back and forth in (encrypted) cookies in the request/response. Sessions will persist when the app restarts, but the amount of data you can save in a session is much more limited.
 
-* Memcache: Requires a Memcache server or cluster. Uses [Arnout Kazemier's 'memcached' module](https://github.com/3rd-Eden/node-memcached).
+* **Memcache**: Requires a Memcache server or cluster. Uses [Arnout Kazemier's 'memcached' module](https://github.com/3rd-Eden/node-memcached).
 
-* Redis: Requires a Redis server or cluster. Uses [Matt Ranney's 'redis' module](https://github.com/mranney/node_redis).
+* **Redis**: Requires a Redis server or cluster. Uses [Matt Ranney's 'redis' module](https://github.com/mranney/node_redis).
 
 You will probably want to develop with in-memory sessions, and use cookie, Memcache, or Redis sessions for production (depending on how much data you want to save in the session).
