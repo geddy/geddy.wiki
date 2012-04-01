@@ -1,4 +1,4 @@
-### Session data stores
+### Session data-stores
 
 Geddy has sessions built in, and offers a number of different ways to persist session-data:
 
@@ -33,3 +33,4 @@ The session-object is available on the Geddy controller-instance, and has a `get
 
     exports.Main = Main;
 
+Session-data is saved into the data-store at the end of the request/response cycle, before the response is completed. Any I/O required (depending on the specific data-store) is performed asynchronously.
