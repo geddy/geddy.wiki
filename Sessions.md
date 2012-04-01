@@ -56,4 +56,18 @@ Other properties are data-store specific.
       , key: 'sid'
       , expiry: 14 * 24 * 60 * 60
 
-    
+**Redis**
+
+    // 'server' is your Redis server.                                                     
+    , sessions: {                                                                         
+        store: 'redis'                                                                    
+      , server: {                                                                         
+            host : "127.0.0.1"                                                            
+          , port : 6379                                                                   
+          , opts : {}                                                                     
+          , auth : "megasecret" // [optional] password                                    
+          , ns  : "sess:" // redis key prefix                                             
+      }                                                                                   
+      , key: 'sid'                                                                        
+      , expiry: 14 * 24 * 60 * 60  
+
