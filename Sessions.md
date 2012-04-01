@@ -73,7 +73,7 @@ Other properties are data-store specific.
       , expiry: 14 * 24 * 60 * 60  
       }
 
-**Cookie**
+**Cookie** -- note: cookie-based sessions use encrypted session-data, and depend on having an app-secret set in your 'environment.js'. Run `geddy secret` to set this up.
 
     , sessions: {
         store: 'cookie'
