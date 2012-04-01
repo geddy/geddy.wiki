@@ -72,3 +72,11 @@ Other properties are data-store specific.
       , key: 'sid'                                                                        
       , expiry: 14 * 24 * 60 * 60  
       }
+
+**Cookie**
+
+    , sessions: {
+        store: 'cookie'
+      , key: 'sid'
+      , expiry: 14 * 24 * 60 * 60
+      }
