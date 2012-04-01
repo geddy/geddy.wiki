@@ -42,3 +42,18 @@ Each type of data-store will have its own specific config-properties, but there 
 * **'store'**: The type of data-store (e.g., 'memcache', 'cookie'). Default is 'memory'.
 * **'key'**: The name used for the session-identifier cookie. Default is 'sid'.
 * **'expiry'**: How long a session will last (in seconds) if it goes unrefreshed. Default is two weeks.
+
+Other properties are data-store specific.
+
+### Sample configurations
+
+**Memcache**
+    ...
+    // 'servers' is your array of Memcache servers.
+    , sessions: {
+        store: 'memcache'
+      , servers: ['127.0.0.1:11211']
+      , key: 'sid'
+      , expiry: 14 * 24 * 60 * 60
+    ....
+    
