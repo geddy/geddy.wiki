@@ -9,7 +9,7 @@ Create an app:
 
 Create an "uploads" directory:
 
-    $ mkdir uploads
+    $ mkdir public/uploads
 
 Install the Formidable library (https://github.com/felixge/node-formidable) for parsing multi-part form posts:
 
@@ -25,7 +25,11 @@ Add the upload form to the view in app/views/main/index.html.ejs:
 
     <div class="hero-unit">
       <%  if (uploadedFile) { %>
-      <p>Successfully uploaded "<%= uploadedFile; %>"</p>
+      <p>Successfully uploaded
+        <a href="/uploads/<%= uploadedFile; %>">
+          <%= uploadedFile; %>
+        </a>
+      </p>
       <p><a href="/">Upload another file</a></p>
       <%  }
           else { %>
@@ -71,7 +75,7 @@ Add the controller code for handling the upload post:
             // Initial chunk, set the filename and create the FS stream
             if (!uploadedFile) {
               uploadedFile = encodeURIComponent(part.filename);
-              savedFile = fs.createWriteStream(path.join('./uploads', uploadedFile));
+              savedFile = fs.createWriteStream(path.join('public', 'uploads', uploadedFile));
             }
             // Write each chunk to disk
             savedFile.write(data);
