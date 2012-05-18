@@ -71,5 +71,5 @@ This is just an example, but the OAuth flow would be similar for any provider wh
 
     exports.Application = Application;
 
-
+The `protectFromForgery` method prevents cross-site requests for PUT/POST/DELETE. To use this feature, you have to run the `geddy secret` command-line command to generate a secret for your app.
 
