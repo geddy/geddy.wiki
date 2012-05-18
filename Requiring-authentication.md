@@ -1,5 +1,15 @@
 Use a before-filter to require authentication for all controller actions in your app.
 
+You can use the `except` property to exempt certain actions from the filter and the `only` property to require it only for certain actions.
+
+If you're going to do any sort of I/O during the filter, you have to flag it with `async: true`, and call a `complete` callback when you're done to allow the action to run after the filter.
+
+Example
+
+This example requires the `requireAuthorization` function to run before all actions except the "authorize" and "healthcheck" actions. It looks for a session with an OAuth access token, and if it doesn't find one send the user into an OAuth authentication flow.
+
+This is just an example, but the OAuth flow would be similar for any provider who does OAuth2.
+
     /**
       @description Asynchronous before-filter that ensures a user
       has OAuth2-authorized the app, and has a valid access-token.
