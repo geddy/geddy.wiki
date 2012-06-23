@@ -1,6 +1,6 @@
 A Geddy app can be created without using the CLI startup-script. The following is an example:
 
-    var geddy = require('../geddy');
+    var geddy = require('geddy');
     
     if (geddy.isMaster) {
       geddy.config({
