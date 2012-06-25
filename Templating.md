@@ -1,3 +1,7 @@
+
+Overview
+----------
+
 Geddy can be used with many popular templating engines, including: EJS, Jade and Handlebars(_Note_: Geddy uses a custom version of EJS that's built in so you don't need to install anything to use it). Use of templating languages is completely transparent, you can even use multiple different languages at one time and it will work as if they were all the same language.
 
 
@@ -70,4 +74,6 @@ Handlebars template:
 </header>
 ```
 
-__Note__: If you noticed in the Jade example, we're not using Jade's built in `extends` method for templates. This is because of how Geddy works internally, if you do use the `extends` method, just the layout is returned.
+####Notes:
+- If you noticed in the Jade example, we're not using Jade's built in `extends` method for templates. This is because of how Geddy works internally, if you do use the `extends` method, just the layout is returned.
+- When using the `yield` method you'll notice you will have to disable escaping for it. The template _is_ safe because they are processed at two different times.
