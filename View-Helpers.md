@@ -34,7 +34,7 @@ Truncates a given `string` after a specified `length` if `string` is longer than
 - `seperator`[String/RegExp] Break the truncated text at the nearest `seperator`
 
 #####Warnings:
-- Please be aware that truncating HTML elements may result in malformed HTML returned. If you'd like safe HTML truncation look at [`truncateHTML`](#truncateHTML)
+- Please be aware that truncating HTML elements may result in malformed HTML returned. If you'd like safe HTML truncation look at `truncateHTML`
 
 #####Examples:
 ```
@@ -70,7 +70,7 @@ Truncates a given `string` after a specified `length` if `string` is longer than
 - `once`[Boolean] If true only the first string in the first HTML element will be truncated(Default: false)
 
 #####Notes:
-- All options available to [`truncate`](#truncate) are available for `truncateHTML`
+- All options available to `truncate` are available for `truncateHTML`
 - HTML elements are not included with the length of the truncation
 - HTML elements will not be truncated, so return value will always be safe for rendering
 
