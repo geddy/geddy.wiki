@@ -2,15 +2,15 @@ Geddy has multiple view helpers available for generating dynamic content for vie
 
 List of helpers
 --------
-- Truncate [source]()
-- TruncateHTML [source]()
-- imageLink [source]()
-- imageTag [source]()
-- styleLink [source]()
-- scriptLink [source]()
-- linkTo [source]()
-- urlFor [source]()
-- contentTag [source]()
+- Truncate [source](https://github.com/mde/geddy/blob/master/lib/template/helpers/index.js#L315)
+- TruncateHTML [source](https://github.com/mde/geddy/blob/master/lib/template/helpers/index.js#L347)
+- imageLink [source](https://github.com/mde/geddy/blob/master/lib/template/helpers/index.js#L267)
+- imageTag [source](https://github.com/mde/geddy/blob/master/lib/template/helpers/index.js#L222)
+- styleLink [source](https://github.com/mde/geddy/blob/master/lib/template/helpers/index.js#L190)
+- scriptLink [source](https://github.com/mde/geddy/blob/master/lib/template/helpers/index.js#L168)
+- linkTo [source](https://github.com/mde/geddy/blob/master/lib/template/helpers/index.js#L143)
+- urlFor [source](https://github.com/mde/geddy/blob/master/lib/template/helpers/index.js#L85)
+- contentTag [source](https://github.com/mde/geddy/blob/master/lib/template/helpers/index.js#L123)
 
 Notes
 -------
