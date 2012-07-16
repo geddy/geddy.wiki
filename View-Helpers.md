@@ -17,6 +17,22 @@ Notes
 - View helpers are very new and may be subject to changes often. Changes shouldn't cause too many problems, but check here if you run into problems with them.
 - All helpers have an alternate name. The first being camelCase and the other being snake_case
 
+Action Helpers
+--------
+
+When you create resources or other actions in controllers action helpers are created for them, but only for index, add, edit and show actions. Here's an example of action helpers for a `users` resource
+```
+addUserPath
+// => {controller: "users", action: "add"}
+editUserPath(10)
+// => {controller: "users", action: "edit", id: 10}
+usersPath
+// => {controller: "users", action: "index"}
+userPath(10)
+// => {controller: "users", action: "show", id: 10}
+```
+All of the created action helpers can be used in the link helpers like `linkTo` and `imageLink` for example.
+
 Truncate
 --------
 `truncate(string<String>, options<Integer/Object>)`
