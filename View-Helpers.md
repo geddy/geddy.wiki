@@ -2,8 +2,8 @@ Geddy has multiple view helpers available for generating dynamic content for vie
 
 List of helpers
 --------
-- Truncate [source](https://github.com/mde/geddy/blob/master/lib/template/helpers/index.js#L315)
-- TruncateHTML [source](https://github.com/mde/geddy/blob/master/lib/template/helpers/index.js#L347)
+- truncate [source](https://github.com/mde/geddy/blob/master/lib/template/helpers/index.js#L315)
+- truncateHTML [source](https://github.com/mde/geddy/blob/master/lib/template/helpers/index.js#L347)
 - imageLink [source](https://github.com/mde/geddy/blob/master/lib/template/helpers/index.js#L267)
 - imageTag [source](https://github.com/mde/geddy/blob/master/lib/template/helpers/index.js#L222)
 - styleLink [source](https://github.com/mde/geddy/blob/master/lib/template/helpers/index.js#L190)
@@ -11,6 +11,8 @@ List of helpers
 - linkTo [source](https://github.com/mde/geddy/blob/master/lib/template/helpers/index.js#L143)
 - urlFor [source](https://github.com/mde/geddy/blob/master/lib/template/helpers/index.js#L85)
 - contentTag [source](https://github.com/mde/geddy/blob/master/lib/template/helpers/index.js#L123)
+- yield [source](https://github.com/mde/geddy/blob/master/lib/template/index.js#L72)
+- partial [source](https://github.com/mde/geddy/blob/master/lib/template/index.js#L111)
 
 Notes
 -------
@@ -329,4 +331,29 @@ urlFor({ controller: 'tasks', action: 'new', host: 'somehost.com', anchor: 'subm
 ```
 urlFor({ controller: 'tasks', action: 'new', host: 'somehost.com', authToken: 'some_token' })
 // => 'http://somehost.com/tasks/new?authToken=some_token'
+```
+
+Yield
+------
+`yield()`
+
+Yield is a function that's only available on layout templates. Yield, yields for template content and is put in place where the yield function is called.
+
+Partial
+-------
+`partial(partialURL<String>, data<Object>)`
+
+Partial takes a partialURL which is the location to a partial template and a data object which is the data to render the partial with(params, etc), then it renders the partial and puts the contents in place where the partial function was called.
+
+#####Notes:
+- partialURL takes a relative path from the views directory, and excludes the extension
+
+#####Examples:
+```
+<%= partial("_form", {params: params}) %>
+// Renders the "_form" partial in the current view action directory
+```
+```
+<%= partial("shared/_form", {params: params}) %>
+// Renders the "_form" partial from the shared directory in the views path
 ```
