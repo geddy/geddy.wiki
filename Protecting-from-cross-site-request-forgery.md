@@ -15,7 +15,7 @@ For example:
 The token is stored in the `sameOriginToken` property.
 When `protectFromForgery` is called in the application controller, the token is accessible in all controllers. If it is only specified on a certain controller, it is only accessible inside that controller.
 
-Controller example:
+Controller method example:
     
     this.add = function (req, resp, params) {
       this.respond({token: this.sameOriginToken});
