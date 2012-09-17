@@ -27,7 +27,7 @@ Template example:
 The token value depends on your application-secret. Generate one by running `geddy secret` inside your app.
 
 ## Supplying the Token
-Once `protectFromForgery` is enabled, requests with destructive methods will be rejected by the server unless they include a 'same_origin_token' parameter, with the value from the `sameOriginToken` property on the current controller-instance.
+Requests with destructive methods will be rejected by the server unless they include a 'same_origin_token' parameter, with the value from the `sameOriginToken` property on the current controller-instance.
 
 ### Form
 You can supply the token with a form.
