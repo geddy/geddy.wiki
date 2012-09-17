@@ -21,7 +21,7 @@ And in your form:
 This value depends on your application-secret. Generate one by running `geddy secret` inside your app.
 
 
-**JSON**:
+h2. JSON
 
 Supply the _json_ content-type header `Content-Type: application/json`.
 Then, supply json as raw body in the request:
