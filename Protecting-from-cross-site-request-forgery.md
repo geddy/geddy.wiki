@@ -12,7 +12,7 @@ For example:
     exports.Application = Application;
 
 ##Rendering the Token
-When enabled, The token is always supplied in the `sameOriginToken` property.
+When enabled, the token is always supplied in the `sameOriginToken` property.
 
 For example:
     
