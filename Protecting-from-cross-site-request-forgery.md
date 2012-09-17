@@ -24,6 +24,8 @@ Template example:
 
     <input name="same_origin_token" type="hidden" value="<%= token %>"/>
 
+The token value depends on your application-secret. Generate one by running `geddy secret` inside your app.
+
 ## Supplying the Token
 Once `protectFromForgery` is enabled, requests with destructive methods will be rejected by the server unless they include a 'same_origin_token' parameter, with the value from the `sameOriginToken` property on the current controller-instance.
 
@@ -42,6 +44,3 @@ Then, supply json as raw body in the request:
 
 	{"same_origin_token" : "[same-origin-token]"}
 The json key/value pairs supplied will populate the **params** object.
-
-
-The token value depends on your application-secret. Generate one by running `geddy secret` inside your app.
