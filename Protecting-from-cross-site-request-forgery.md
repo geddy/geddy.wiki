@@ -12,7 +12,8 @@ For example:
     exports.Application = Application;
 
 ##Rendering the Token
-When `protectFromForgery` is called in the application controller, the token is accessible in the `sameOriginToken` property on all controllers. If using `protectFromForgery` on a specific controller it is only accessible for that controller.
+The token is stored in the `sameOriginToken` property.
+When `protectFromForgery` is called in the application controller, the token is accessible in all controllers. If it is only specific on a specific controller, it is only accessible inside that controller.
 
 Controller example:
     
