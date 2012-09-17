@@ -12,7 +12,7 @@ For example:
     exports.Application = Application;
 
 ##Rendering the Token
-When enabled, the token is always supplied in the `sameOriginToken` property.
+When `protectFromForgery` is enabled, the token is always supplied in the `sameOriginToken` property.
 
 Controller example:
     
