@@ -28,14 +28,14 @@ Template example:
 Once `protectFromForgery` is enabled, requests with destructive methods will be rejected by the server unless they include a 'same_origin_token' parameter, with the value from the `sameOriginToken` property on the current controller-instance.
 
 ### Form
-You can send the token via a form.
+You can supply the token with a form.
 
 For example:
 
     <input name="same_origin_token" type="hidden" value="[same-origin-token]"/>
 
 ### JSON
-You can send the token via json.
+You can supply the token with json.
 
 Supply the _json_ content-type header `Content-Type: application/json`.
 Then, supply json as raw body in the request:
