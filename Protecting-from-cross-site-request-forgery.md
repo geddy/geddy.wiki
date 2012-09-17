@@ -14,12 +14,15 @@ For example:
 ##Rendering the Token
 When enabled, the token is always supplied in the `sameOriginToken` property.
 
-For example:
+Controller example:
     
     this.add = function (req, resp, params) {
       this.respond({token: this.sameOriginToken});
     };
 
+Template example:
+
+    <input name="same_origin_token" type="hidden" value="<%= token %>"/>
 
 ## Supplying the Token
 Once `protectFromForgery` is enabled, requests with destructive methods will be rejected by the server unless they include a 'same_origin_token' parameter, with the value from the `sameOriginToken` property on the current controller-instance.
@@ -29,7 +32,7 @@ You can send the token via a form.
 
 For example:
 
-    <input name="same_origin_token" type="hidden" value="<%= token %>"/>
+    <input name="same_origin_token" type="hidden" value="[same-origin-token]"/>
 
 ### JSON
 You can send the token via json.
