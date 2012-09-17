@@ -11,25 +11,34 @@ For example:
     
     exports.Application = Application;
 
-##Sending the Token
-Once this is enabled, requests with destructive methods will be rejected by your server unless they include a 'same_origin_token' parameter, with the value from the `sameOriginToken` property on the current controller-instance. For example, when rendering:
+##Rendering the Token
+The token is always supplied in the `sameOriginToken` property.
 
+For example:
+    
     this.add = function (req, resp, params) {
       this.respond({token: this.sameOriginToken});
     };
 
-And in your form:
+
+## Supplying the Token
+Once `protectFromForgery` is enabled, requests with destructive methods will be rejected by the server unless they include a 'same_origin_token' parameter, with the value from the `sameOriginToken` property on the current controller-instance.
+
+### Form
+You can send the token via a form.
+
+For example:
 
     <input name="same_origin_token" type="hidden" value="<%= token %>"/>
 
-This value depends on your application-secret. Generate one by running `geddy secret` inside your app.
-
-
-## JSON
-
+### JSON
+You can send the token via json.
 
 Supply the _json_ content-type header `Content-Type: application/json`.
 Then, supply json as raw body in the request:
 
 	{"same_origin_token" : "[same-origin-token]"}
 The json key/value pairs supplied will populate the **params** object.
+
+
+The token value depends on your application-secret. Generate one by running `geddy secret` inside your app.
