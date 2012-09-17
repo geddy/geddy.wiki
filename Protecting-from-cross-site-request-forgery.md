@@ -11,7 +11,7 @@ For example:
 Once this is enabled, requests with destructive methods will be rejected by your server unless they include a 'same_origin_token' parameter, with the value from the `sameOriginToken` property on the current controller-instance. For example, when rendering:
 
     this.add = function (req, resp, params) {
-      this.respond({token: **this.sameOriginToken**});
+      this.respond({token: this.sameOriginToken});
     };
 
 And in your form:
