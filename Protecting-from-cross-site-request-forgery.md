@@ -30,14 +30,16 @@ The token value depends on your application-secret. Generate one by running `ged
 ## Supplying the Token
 Requests with destructive methods will be rejected by the server unless they include a 'same_origin_token' parameter, with the value from the `sameOriginToken` property on the current controller-instance.
 
-### Form
+**Form:**
+
 You can supply the token with a form.
 
 For example:
 
     <input name="same_origin_token" type="hidden" value="[same-origin-token]"/>
 
-### JSON
+**JSON:**
+
 You can supply the token with json.
 
 Supply the _json_ content-type header `Content-Type: application/json`.
