@@ -44,4 +44,4 @@ Supply the _json_ content-type header `Content-Type: application/json`.
 Then, supply json as raw body in the request:
 
 	{"same_origin_token" : "[same-origin-token]"}
-The json key/value pairs supplied will populate the **params** object.
+Json key/value pairs supplied will populate the **params** object.
