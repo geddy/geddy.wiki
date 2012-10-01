@@ -9,7 +9,8 @@ In your config/development.js (or production.js) you can specify a modelAdapter
       }
     };
 
-## Model adapter configuraiton also in config/development.js (or production.js) you have to specify your model adapter settings. Each modelAdapter has specific configuraiton so we will cover them individually. 
+## Model adapter configuraiton 
+The adapter's configuration is also set in config/development.js (or production.js) you have to specify your model adapter settings. Each modelAdapter has specific configuraiton so we will cover them individually. 
 
 ### Mongo
     var cofig = {
