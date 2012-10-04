@@ -38,8 +38,7 @@ To read about the model properties argument jump to [Model properties](#model-pr
 ### Generating scaffolding
 
 Use `geddy scaffold <name> [model properties]` to generate scaffoling in your application.
-Scaffolding creates full CRUD actions includes views, and will default your configuration to use
-[Mongodb](http://www.mongodb.org/) Resource routes will be created for you.
+Scaffolding creates full CRUD actions including views. Resource routes will be created for you.
 
 ````
 mde@localhost:~/work$ geddy resource snow_dog breed:string name:string color:string
@@ -47,7 +46,6 @@ mde@localhost:~/work$ geddy resource snow_dog breed:string name:string color:str
 [Added] app/controllers/snow_dogs.js
 [Added] Resource snow_dogs route added to config/router.js
 [Added] View templates
-[Added] Database configuration to config/environment.js
 ```
 
 Now start your Geddy server and you'll have new views created from scaffolding. Trying this for example
