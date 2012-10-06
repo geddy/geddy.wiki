@@ -24,7 +24,7 @@ The adapter's configuration is also set in config/development.js (or production.
       }
     };
 
-If you are deploying on a multi-user server, it is probably best to use mongodb in secure mode, ie. with authentication. See [mongodb authentication](http://www.mongodb.org/display/DOCS/Security+and+Authentication). In this case, you'll need more settings in config. For example:
+If you are deploying on a multi-user server, it is probably best to use mongodb in secure mode, ie. with authentication. See [mongodb security](http://www.mongodb.org/display/DOCS/Security+and+Authentication). In this case, you'll need more settings in config. For example:
 
 ### Mongo
     var config = {
