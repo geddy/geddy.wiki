@@ -24,3 +24,21 @@ The adapter's configuration is also set in config/development.js (or production.
       }
     };
 
+If you are deploying on a multi-user server, it is probably best to use mongodb in secure mode, ie. with authentication. See [mongodb authentication](http://www.mongodb.org/display/DOCS/Security+and+Authentication). In this case, you'll need more settings in config. For example:
+
+### Mongo
+    var config = {
+      // Other settings
+    , model: {
+        defaultAdapter: 'mongo'
+      }
+    , db: {
+      mongo: {
+        dbname: 'model_test'
+      , port: '27017'
+      , host: 'localhost'
+      , prefix: 'big_proj_'
+      , username: 'adminguy'
+      , password: 'adminpass'
+      }
+    };
