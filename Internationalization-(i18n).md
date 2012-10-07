@@ -40,5 +40,19 @@ Internationalization data is loaded from JSON files in the following format:
     , "model.validatesWithFunction": "「{name}」は有効ではありません。"
     }
 
+# Using i18n text
+
+Geddy controllers have an `i18n` property which has a `getText` method (shortcut alias `t`). Pass this method the desired key, and an optional data-object for parametric replacement, and an optional locale. If you don't pass a locale, it will fall back to the app's `defaultLocale`.
+
+This `i18n` object is also available as a local variable in your templates.
+
+Use it like this in a controller (assuming a `defaultLocale` of 'ja-jp'):
+
+    // Returns 「HOWDY」の入力が必要です。
+    this.i18n.t('model.validatesPresent', {name: 'HOWDY'});
+
+    // Returns "HOWDY" ist ein Pflichtfeld.
+    this.i18n.t('model.validatesPresent', {name: 'HOWDY'}, 'de-de');
+
 
 
