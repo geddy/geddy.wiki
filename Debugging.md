@@ -19,7 +19,12 @@ Start a new terminal, send a USR1 signal to the process number found above.
 $ kill -s USR1 3180
 ```
 
-Start node-inspector
+You will see the message 
+>Hit SIGUSR1 - starting debugger agent.
+
+>debugger listening on port 5858
+
+Now start node-inspector
 ```
    $ node-inspector &
 ```
