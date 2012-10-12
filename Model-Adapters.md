@@ -77,6 +77,7 @@ Edit your config file with your connection settings.
         , database: 'dbname'
         , host: 'localhost'
         , user: 'user' 
+        }
       }
     };
 
