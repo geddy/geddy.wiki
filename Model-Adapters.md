@@ -67,16 +67,16 @@ Edit your config file with your connection settings.
     
     var config = {
       // Other settings
-    , model: {
+      , model: {
         defaultAdapter: 'postgres'
       }
-    , db: {
-      postgres: {
+      , db: {
+        postgres: {
           port: 5432
-	, password: 'supersecurepassword'
-  	, database: 'dbname'
-  	, host: 'localhost'
-  	, user: 'user' 
+        , password: 'supersecurepassword'
+        , database: 'dbname'
+        , host: 'localhost'
+        , user: 'user' 
       }
     };
 
