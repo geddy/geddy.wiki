@@ -25,7 +25,7 @@ Inside your model's constructor function specify the desired adapter, for exampl
 The adapter's configuration is also set in config/development.js (or production.js) you have to specify your model adapter settings. Each modelAdapter has specific configuration so we will cover them individually. 
 
 ### Mongo
-Install the postgres client for node.
+Install the mongodb wrapper for node.
     
     npm install mongodb-wrapper
 
