@@ -29,6 +29,8 @@ Install the mongodb wrapper for node.
     
     npm install mongodb-wrapper
 
+Edit your config file with your connection settings. 
+
     var config = {
       // Other settings
     , model: {
