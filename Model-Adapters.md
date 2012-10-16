@@ -52,9 +52,9 @@ If you are deploying on a multi-user server, it is probably best to use mongodb 
     , db: {
       mongo: {
         dbname: 'model_test'
-      , port: '27017'
+      , port: 27017
       , host: 'localhost'
-      , prefix: 'big_proj_'
+      , prefix: 'mongodb'
       , username: 'adminguy'
       , password: 'adminpass'
       }
