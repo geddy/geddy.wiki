@@ -71,5 +71,27 @@ This is just an example, but the OAuth flow would be similar for any provider wh
 
     exports.Application = Application;
 
-The `protectFromForgery` method prevents cross-site requests for PUT/POST/DELETE. To use this feature, you have to run the `geddy secret` command-line command to generate a secret for your app.
+(The `protectFromForgery` method prevents cross-site requests for PUT/POST/DELETE. To use this feature, you have to run the `geddy secret` command-line command to generate a secret for your app.)
 
+Below is an example of a Main controller that could implement the '/authorize' endpoint that routes your users through the OAuth flow of your chosen provider:
+
+    var Main = function () {
+      this.index = function (req, resp, params) {
+        // Do main app stuff
+      };
+
+      this.authorize = function (req, resp, params) {
+        var config = geddy.config
+          , app = config.clientApp
+          , redir = encodeURIComponent(config.hostname + app.callbackURL);
+        this.redirect(config.oauthProvider + '/dialog/oauth?client_id=' +
+            app.id + '&redirect_uri=' + redir);
+      };
+
+      this.healthcheck = function () {
+        this.respond('ok');
+      };
+
+    };
+
+    exports.Main = Main;
