@@ -96,7 +96,7 @@ Below is an example of a Main controller that could implement the '/authorize' e
 
     exports.Main = Main;
 
-Added routes to make these endpoints would would look like this:
+Added routes to make these endpoints work would look like this:
 
     router.match('/').to({controller: 'Main', action: 'index'});
     router.match('/healthcheck').to({controller: 'Main', action: 'healthcheck'});
