@@ -207,22 +207,6 @@ linkTo('some content', 'http://google.com', { data: {goTo: 'http://google.com'} 
 // => '<a data-go-to="http://google.com" href="http://google.com">some content</a>'
 ```
 
-LinkTo
--------
-`linkTo(content<String>, options<String/Object>, htmlOptions<Object>)`
-
-Generates a link from the given `options`, then returns a anchor tag with the `content` and the `htmlOptions` provided
-
-#####Examples:
-```
-linkTo('some content', 'http://google.com')
-// => '<a href="http://google.com">some content</a>'
-```
-```
-linkTo('some content', 'http://google.com', { data: {goTo: 'http://google.com'} })
-// => '<a data-go-to="http://google.com" href="http://google.com">some content</a>'
-```
-
 ContentTag
 ---------
 `contentTag(tag<String>, content<String>, htmlOptions<Object>)`
