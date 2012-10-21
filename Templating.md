@@ -1,4 +1,3 @@
-
 Overview
 ----------
 
@@ -49,7 +48,7 @@ html
     #container 
       != yield()
 ```
-EJS template:
+Jade template:
 ```
 header A Geddy template
 ```
