@@ -26,7 +26,7 @@ You’ll notice that `-rt` option in there - that tells the app generator to inc
   
 ### Adding user authentication:
 
-Setting up local, Facebook, and Twitter authentication for your users is also very simple:
+Setting up local, Facebook, and Twitter authentication for your users is also very simple, just `cd` into your project and type:
 
 ```
 $ geddy auth
