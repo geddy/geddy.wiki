@@ -97,6 +97,16 @@ This will require that there is a logged in user before performing an action in 
 Next, lets make sure that our users are redirected to the right place after they log in. Open up your environment.js file and change `passport.successRedirect` to `\messages`. This will redirect users to the messages index route after they successfully log in.
 
 
+### Test out your app
+
+Open up http://localhost:4000/ and check out your app. Log in with one of the links on the home page, check out the realtime stuff by opening two browser windows, signing into both of them, and adding a message in one.
+
+### Things you can try to learn more
+
+* create a new message via ajax so it feels more like a chat room
+* display the date of the message instead of the id
+* make the views a bit prettier
+
 ### Want to know more?
 
 * Check out the documentation at http://geddyjs.org/documentation
