@@ -1,0 +1,104 @@
+# Getting started with Geddy, Socket.io, and Authentication
+
+### Intro:
+
+I’ve had a few people ask me to write a quick guide to getting started with authentication and realtime events with Geddy. These are both really amazing new features so I thought I’d oblidge.
+
+### Installing Geddy
+
+Installing Geddy is as easy as installing any other global node module:
+
+```
+$ npm install -g geddy
+```
+
+This will get you the latest version of Geddy and all of it’s (minimal) dependencies.
+
+### Starting a new project
+
+Likewise, starting a new project is pretty easy too:
+
+```
+$ geddy app -rt node_ko
+```
+
+You’ll notice that `-rt` option in there - that tells the app generator to include the socket.io integration code in your newly generated app.
+  
+### Adding user authentication:
+
+Setting up local, Facebook, and Twitter authentication for your users is also very simple:
+
+```
+$ geddy auth
+```
+
+This will generate a User model for us, and it will set up all the routes and views that your users will need to log in. In order for the generated code to work, your app will have to know your client application keys for each of the supported authentication apis.
+
+You'll need to add the settings for Passport in your app's environment.js file.
+That includes the redirect locations for after an auth failure or success, and
+the OAuth keys for your app. The setting will look something like this:
+
+```javascript
+  passport: {
+    successRedirect: '/'
+  , failureRedirect: '/login'
+  , twitter: {
+      consumerKey: 'XXXXXXX'
+    , consumerSecret: 'XXXXXXX'
+    }
+  , facebook: {
+      clientID: 'XXXXXXX'
+    , clientSecret: 'XXXXXXX'
+    }
+  }
+```
+  
+### Adding some scaffolding
+
+Next we’ll want to scaffold out a resource for us to use. Lets go ahead and create a messages resource:
+
+```
+$ geddy scaffold -rt message body
+```
+
+This will generate a Message model, a messages controller, some message views, and all of the routes needed to perform the basic CRUD actions. Because we used the `-rt` option, it will also make our models available on the front end and create a socket.io channel so that we can listen for model related lifecycle events on the front end.
+
+### Running the app
+
+If you’re running your app locally, all you’ll need to do is run it with the `geddy` command:
+
+```
+$ geddy
+```
+
+If you’re running your app on a platform that does not allow you to use global modules, you’ll need to create a `server.js` file in your app’s root directory with these contents:
+
+```
+//web: node node_modules/geddy/bin/cli.js
+var geddy = require('geddy');
+
+geddy.start({
+  environment: 'production'
+});
+```
+
+### Customizing the app
+
+First, lets make sure that messages endpoints are secure, we only want logged in users to be able to view, edit, and remove messages.
+
+Open up your app/controllers/messages.js file and add this:
+
+```
+this.before(require(‘../helpers/passport’).requireAuth);
+```
+
+This will require that there is a logged in user before performing an action in the messages controller.
+
+Next, lets make sure that our users are redirected to the right place after they log in. Open up your environment.js file and change `passport.successRedirect` to `\messages`. This will redirect users to the messages index route after they successfully log in.
+
+
+### Want to know more?
+
+* Check out the documentation at http://geddyjs.org/documentation
+* Ask your questions on the mailing list
+* Hop on IRC and get help if you need it: #geddy on freenode
