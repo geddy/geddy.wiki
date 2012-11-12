@@ -42,7 +42,7 @@ Add the upload form to the view in app/views/main/index.html.ejs:
       <%  } %>
     </div>
 
-Add the controller code for handling the upload post:
+Add the controller code for handling the upload post (into /app/controllers/main.js):
 
     var formidable = require('formidable')
       , fs = require('fs')
