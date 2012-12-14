@@ -143,6 +143,43 @@ On the server side, you can emit any events that you’d like, you can then list
 
 I think the coolest thing about this though is that you can use the same code for your models on the front end as you do on the backend. All of your validations only have to be written once, and they work in both places.
 
+
+### Realtime for existing projects
+
+Adding socket.io support to an already existing Geddy project.
+
+#### 1. Add a `after_start.js` file to `appName/config/` containing this:
+
+```javascript
+geddy.io.sockets.on('connection', function(socket) {
+  socket.emit('hello', {message: "world"});
+    socket.on('message', function(message) {
+	  geddy.log.notice(message);
+    });
+});
+```
+
+#### 2. Add the following to the `config` object in `appName/config/environment.js`:
+
+```javascript
+realtime: true
+```
+
+#### 3. Add the usual `socket.io` code on the client site:
+```javascript
+    <script src="/socket.io/socket.io.js"></script>
+	<script>
+	  var socket = io.connect('http://localhost:4000');
+	  socket.on('hello', function (data) {
+	    console.log(data);
+	    socket.emit('message', "hello from the browser");
+	  });
+	</script>
+```
+
+*Note:* This will NOT add events to any model. To achieve this run `geddy app -rt` (Geddy's built-in realtime support) right from the start or add them manually.
+
+
 ### So what’s next on the roadmap?
 
 You can use all the stuff that I showed you right now, but we’ve been thinking of some ways to make this a little better:
