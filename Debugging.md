@@ -42,6 +42,35 @@ $ node-inspector
 ```
 Visit [http://127.0.0.1:8080/debug?port=5858](http://127.0.0.1:8080/debug?port=5858) and you will be debugging cli.js which is Geddy's entry point. 
 
+## Debugging a Geddy Application in WebStorm or IntelliJ
+
+In short, set up your app as if you were going to deploy on Heroku or Nodejitsu.
+
+package.json
+```
+{
+  "name": "geddy_todo",
+  "version": "0.0.1",
+  "dependencies": {
+    "geddy": "0.6.x",
+    "jade": "*"
+  },
+  "engines": {
+    "node": "0.8.x",
+    "npm": "1.1.x"
+  }
+}
+```
+app.js
+```
+var geddy = require('geddy');
+
+geddy.start({
+  environment: process.env.GEDDY_ENVIRONMENT || 'production'
+});
+```
+In WebStorm/IntelliJ, in your Run/Debug Configuration for the Node.js app be sure to add an the environment variable GEDDY_ENVIRONMENT and set it to 'development' or 'test' if you want to run your tests.
+
 ## More
 * [node-inspector](https://github.com/dannycoates/node-inspector)
 * [Debugger Shortcuts](https://developers.google.com/chrome-developer-tools/docs/scripts)
