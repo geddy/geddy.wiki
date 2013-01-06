@@ -52,8 +52,7 @@ package.json
   "name": "geddy_todo",
   "version": "0.0.1",
   "dependencies": {
-    "geddy": "0.6.x",
-    "jade": "*"
+    "geddy": "0.6.x"
   },
   "engines": {
     "node": "0.8.x",
