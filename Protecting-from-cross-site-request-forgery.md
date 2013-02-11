@@ -13,7 +13,7 @@ For example:
 
 ##Rendering the Token
 The token is stored in the `sameOriginToken` property.
-When `protectFromForgery` is called in the application controller or an active controller, the token is accessible in all controllers. If it is only specified on a certain controller, it is only accessible inside that controller.
+When `protectFromForgery` is called in the application controller or an active controller, the token is accessible in the `this` object. If it is only specified on a certain controller, it is only accessible inside that controller.
 
 Controller method example:
     
