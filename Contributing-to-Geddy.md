@@ -10,7 +10,7 @@ Please read the [JavaScript styleguide](https://github.com/mde/js-styleguide) to
 
 ### GitHub comments and mailing-list posts
 
-We are a friendly group of people in the Geddy community. GitHub comments are moderated. A comment may be removed if it's insulting or needlessly incendiary. Don't do these things:
+We are a friendly group of people in the Geddy community. GitHub comments and mailing-list posts are moderated. A comment may be removed if it's insulting or needlessly incendiary. Don't do these things:
 
 1. Don't insult people. (Calling somebody "stupid" or "a fucking moron" is a good example of this.)
 2. Don't disparage our work, without any specifics, or actual attempt to help. ("Geddy isn't very good." "There are frankly better alternatives to Geddy out there.") We work hard on Geddy. You're free to say whatever you want about it in your own house, but not here.
