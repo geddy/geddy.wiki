@@ -8,7 +8,7 @@ If you're looking for ways that you can help out, check out our [open issues](ht
 
 Please read the [JavaScript styleguide](https://github.com/mde/js-styleguide) to understand how you should be writing your JavaScript for Geddy. We use semicolons at the ends of lines, and don't omit curly brackets.
 
-### GitHub comments
+### GitHub comments and mailing-list posts
 
 We are a friendly group of people in the Geddy community. GitHub comments are moderated. A comment may be removed if it's insulting or needlessly incendiary. Don't do these things:
 
