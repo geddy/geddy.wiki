@@ -18,11 +18,11 @@ you can specify the HTTP method to match, otherwise it will assume any method wi
 
 bc. r.match('/:controller/:id', 'GET').to({action:'show'});
 
-you can force keys to match a specific pattern by passing a hash of {key: pattern} pairs
+you can force keys to match a specific pattern by passing a hash of {key: pattern} pairs to the where() method
 
-bc. r.match('/:controller/:action/:id(.:format)', {id: /\d+/, format: 'GET|PUT|POST'});
+bc. r.match('/:controller/:action/:id(.:format)', 'GET').where({id: /\d+/ });
 
-_both the options hash and the request method are optional, and may be supplied in any order._
+
 
 h2. Generating Resources
 
