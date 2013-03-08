@@ -68,6 +68,8 @@ geddy.start({
   environment: process.env.GEDDY_ENVIRONMENT || 'production'
 });
 ```
+**Note:** Since you `require('geddy')`, make sure it's installed as a local module (`npm install geddy`).
+
 In WebStorm/IntelliJ, in your Run/Debug Configuration for the Node.js app be sure to add an the environment variable GEDDY_ENVIRONMENT and set it to 'development' or 'test' if you want to run your tests.
 
 ## More
