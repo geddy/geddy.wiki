@@ -6,10 +6,8 @@ If you want to run Geddy with its built-in clustering (which uses Node's built-i
 
     var geddy = require('geddy');
     
-    geddy.config({
+    geddy.start({
       environment: 'production'
     , workers: 4
     }); 
-
-    geddy.start();      
 
