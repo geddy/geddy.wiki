@@ -14,3 +14,7 @@ Run: geddy jake test-run (or whatever you named your jake task)
 
 Link to original issue page: https://github.com/mde/geddy/issues/337
 Many thanks to @MiguelMadero for his quick help.
+
+
+EDIT: Here is a link to my Jakefile and one Mocha test file. This code creates a new directory next to the app directory and code covers the code there using node-jscoverage, then runs tests.
+https://github.com/elayman/GeddyUnitTest/blob/master/Jakefile
