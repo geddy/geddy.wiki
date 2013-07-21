@@ -19,7 +19,7 @@ This will get you the latest version of Geddy and all of it’s (minimal) depend
 Likewise, starting a new project is pretty easy too:
 
 ```
-$ geddy app -rt node_ko
+$ geddy gen app -rt node_ko
 ```
 
 You’ll notice that `-rt` option in there - that tells the app generator to include the socket.io integration code in your newly generated app.
@@ -29,28 +29,35 @@ You’ll notice that `-rt` option in there - that tells the app generator to inc
 Setting up local, Facebook, and Twitter authentication for your users is also very simple, just `cd` into your project and type:
 
 ```
-$ geddy auth
+$ geddy gen auth
 ```
 
 This will generate a User model for us, and it will set up all the routes and views that your users will need to log in. In order for the generated code to work, your app will have to know your client application keys for each of the supported authentication apis.
 
-You'll need to add the settings for Passport in your app's environment.js file.
+You'll need to add the settings for Passport in your app's secrets.json file. (config/secrets.json)
 That includes the redirect locations for after an auth failure or success, and
 the OAuth keys for your app. The setting will look something like this:
 
 ```javascript
-  passport: {
-    successRedirect: '/'
-  , failureRedirect: '/login'
-  , twitter: {
-      consumerKey: 'XXXXXXX'
-    , consumerSecret: 'XXXXXXX'
+  {
+  "passport": {
+    "successRedirect": "/",
+    "failureRedirect": "/login",
+    "twitter": {
+      "consumerKey": "XXXXX",
+      "consumerSecret": "XXXXX"
+    },
+    "facebook": {
+      "clientID": "XXXXX",
+      "clientSecret": "XXXXX"
+    },
+    "yammer": {
+      "clientID": "XXXXX",
+      "clientSecret": "XXXXX"
     }
-  , facebook: {
-      clientID: 'XXXXXXX'
-    , clientSecret: 'XXXXXXX'
-    }
-  }
+  },
+  "secret": "..."
+}
 ```
   
 ### Adding some scaffolding
@@ -58,7 +65,7 @@ the OAuth keys for your app. The setting will look something like this:
 Next we’ll want to scaffold out a resource for us to use. Lets go ahead and create a messages resource:
 
 ```
-$ geddy scaffold -rt message body
+$ geddy gen scaffold -rt message body
 ```
 
 This will generate a Message model, a messages controller, some message views, and all of the routes needed to perform the basic CRUD actions. Because we used the `-rt` option, it will also make our models available on the front end and create a socket.io channel so that we can listen for model related lifecycle events on the front end.
@@ -94,7 +101,7 @@ this.before(require(‘../helpers/passport’).requireAuth);
 
 This will require that there is a logged in user before performing an action in the messages controller.
 
-Next, lets make sure that our users are redirected to the right place after they log in. Open up your environment.js file and change `passport.successRedirect` to `\messages`. This will redirect users to the messages index route after they successfully log in.
+Next, lets make sure that our users are redirected to the right place after they log in. Open up your secrets.json file and change `passport.successRedirect` to `/messages`. This will redirect users to the messages index route after they successfully log in.
 
 
 ### Test out your app
