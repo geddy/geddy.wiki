@@ -96,7 +96,7 @@ First, lets make sure that messages endpoints are secure, we only want logged in
 Open up your app/controllers/messages.js file and add this:
 
 ```
-this.before(require(‘../helpers/passport’).requireAuth);
+this.before(require('../helpers/passport').requireAuth);
 ```
 
 This will require that there is a logged in user before performing an action in the messages controller.
