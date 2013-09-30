@@ -6,8 +6,17 @@ If you want to run Geddy with its built-in clustering (which uses Node's built-i
 
     var geddy = require('geddy');
     
-    geddy.start({
+    geddy.startCluster({
       environment: 'production'
     , workers: 4
     }); 
 
+If you want to run Geddy in the same process, with no workers, start your application like this:
+
+    var geddy = require('geddy');
+    
+    geddy.start({
+      environment: 'production'
+    }); 
+
+Pass the same options to the startup command that you would to the CLI, using the "long" option name.
