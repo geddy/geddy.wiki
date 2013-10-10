@@ -1,7 +1,11 @@
-### Background:
-node-unit starts a new process when it executes tests and thus the Geddy environment is not initialized. After mucking around with it for a while, it seemed most appropriate to search for another solution, at which point, I turned to Mocha: http://visionmedia.github.com/mocha/
+## Using tests with geddy
+This handles `ReferenceError: geddy is not defined`:
 
-It's has many supported test syntaxes so it should fit almost anyone's needs and I believe it supports jscoverage (which I will look into soon).
+You probably used `jake test` instead of `geddy jake test`. 
+
+Using `geddy jake test` will populate the geddy variable in your tests.
+
+## Code Coverage With Geddy & Using Mocha
 
 ### To set up:
 Modify your jakefile for running Mocha like this one: https://gist.github.com/BryanDonovan/5022389
@@ -9,8 +13,6 @@ Modify your jakefile for running Mocha like this one: https://gist.github.com/Br
 Read Mocha's documentation for setting up tests and you're good to go
 
 Run: geddy jake test-run (or whatever you named your jake task)
-
-
 
 Link to original issue page: https://github.com/mde/geddy/issues/337
 Many thanks to @MiguelMadero for his quick help.
