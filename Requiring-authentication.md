@@ -1,3 +1,3 @@
 THIS PAGE IS DEPRECATED. PLEASE SEE THE DOCUMENTATION FOR AUTHENTICATION HERE:
 
-http://geddyjs.org/documentation#authentication
+http://geddyjs.org/guide#authentication
