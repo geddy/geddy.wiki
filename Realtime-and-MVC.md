@@ -70,10 +70,18 @@ If you don’t have Geddy installed already:
 ```bash
 $ npm install -g geddy
 ```
-
 Generate an app with the `rt` option. This will tell the Geddy app generator to include the socket.io code that you’ll need for your app. If you have an app already and you’d like to add realtime support to it, you’ll want to take a look at the code that’s generated here and copy the relevant parts into your existing app.
 
 ```
+$ geddy gen app -rt demo
+```
+
+If you receive an error complaining about socket.io, you may have to install the socket.io module to the globally installed version of Geddy. The command below installs latest version between 0.8.0 to 0.8.9, but not 0.9.0 or above. Socket.io 0.9.0 or above seems to be broken on windows.
+
+```bash
+$ cd /path/to/npm/node_modules/geddy
+$ npm install socket.io@"~0.8.1"
+$ cd /path/to/your/project
 $ geddy gen app -rt demo
 ```
 
