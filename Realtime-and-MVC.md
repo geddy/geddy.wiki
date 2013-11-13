@@ -74,7 +74,7 @@ $ npm install -g geddy
 Generate an app with the `rt` option. This will tell the Geddy app generator to include the socket.io code that you’ll need for your app. If you have an app already and you’d like to add realtime support to it, you’ll want to take a look at the code that’s generated here and copy the relevant parts into your existing app.
 
 ```
-$ geddy app -rt demo
+$ geddy gen app -rt demo
 ```
 
 Next, cd into your app:
@@ -86,7 +86,7 @@ $ cd demo
 Once you’re there, you’ll want to scaffold a new resource, again with the `rt` option. For our demo purposes I’ll just create a `thing` with a `title` and a `description` property.
 
 ```bash
-$ geddy scaffold -rt thing title description
+$ geddy gen scaffold -rt thing title description
 ```
 
 Now all you have to do is start it up.
