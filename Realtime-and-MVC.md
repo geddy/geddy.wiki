@@ -185,7 +185,7 @@ realtime: true
 	</script>
 ```
 
-*Note:* This will NOT add events to any model. To achieve this run `geddy app -rt` (Geddy's built-in realtime support) right from the start or add them manually.
+*Note:* This will NOT add events to any model. To achieve this run `geddy gen app -rt` (Geddy's built-in realtime support) right from the start or add them manually.
 
 
 ### So what’s next on the roadmap?
