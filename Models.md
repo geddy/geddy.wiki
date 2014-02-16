@@ -120,7 +120,6 @@ Datatypes supported include:
 -   int
 -   boolean
 -   object
--   array
 -   datetime
 -   date
 -   time
