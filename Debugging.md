@@ -64,9 +64,7 @@ app.js
 ```
 var geddy = require('geddy');
 
-geddy.start({
-  environment: process.env.GEDDY_ENVIRONMENT || 'production'
-});
+geddy.start();
 ```
 **Note:** Since you `require('geddy')`, make sure it's installed as a local module (`npm install geddy`).
 
