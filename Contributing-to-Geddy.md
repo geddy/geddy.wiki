@@ -18,8 +18,6 @@ We are a friendly group of people in the Geddy community. GitHub comments and ma
 
 Basically, your posts won't get moderated if you don't act like a dick.
 
+### Master, feature and release branches
 
-
-
-
-
+Development of new features happens in feature branches, while stable releases happen in the release branches. New features and upcoming releases are merged into the ```master``` branch regulary, to keep it up to date.
